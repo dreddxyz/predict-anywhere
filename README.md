@@ -3,6 +3,8 @@
 **The internet is your prediction market.**  
 Find matching open contracts while reading a public post.
 
+[![Predict Anywhere landing page with the radar and sample market cards](docs/images/landing.png)](https://predict-anywhere.don-rail-a217ad.workers.dev)
+
 We're not building another prediction market. We're building the distribution layer for prediction markets across the internet.
 
 For a one-minute tour, choose **Explore live markets**. Inspect the first contract's expiry and rules, then click **YES** or **NO** for the order window. The settlement disclosure links to a recorded public mainnet fill. Choose **Try interactive demo** to open the [standalone practice page](https://predict-anywhere.don-rail-a217ad.workers.dev/demo/). [Live market lab](https://predict-anywhere.don-rail-a217ad.workers.dev/demo/#live-markets)
@@ -14,6 +16,16 @@ Find the prediction market behind a news story without interrupting your reading
 1. Open **Try interactive demo**. Select a sample post and run the match. Choose YES or NO, enter a practice USDC amount, review the simulated order and approve or reject it.
 2. Switch to **Live markets**. Search `Fed Decision in December` or `Solana`. Read the independent buy offers and resolution rules. Click a side on the market card, enter at least 5 USDC or JupUSD and click **Preview Jupiter quote** for live contract quantity, estimated trading fees and conditional payout. Connect your Solana wallet for a separate signable order. Each order requires explicit wallet approval.
 3. Download and unzip the extension. In desktop Chrome 116 or later, open `chrome://extensions`, enable **Developer mode**, then **Load unpacked** and select the extracted directory. Reload X and click **Find prediction markets** under a post. The first Jupiter result shows **YES** and **NO** inline. **More markets** cycles through the other results under the post. **Open sidebar** shows the topic search in a panel. On other news sites, right-click a selected headline. The contextual menu lets you edit the suggested search before sending it. [Extension guide](docs/EXTENSION.md)
+
+## Inside the product
+
+**Under a post on X** · The installed extension shows live Jupiter results under an illustrative post. Click a side to open its ticket, or choose **More markets** to see the next result.
+
+![Predict Anywhere extension showing YES and NO offers under a sample post](docs/images/extension.png)
+
+**Live markets** · Search Jupiter contracts and compare their buy offers and closing dates. Prices shown here are from the capture.
+
+![Live markets page with Solana search results and YES and NO prices](docs/images/live-markets.png)
 
 ## Architecture
 
