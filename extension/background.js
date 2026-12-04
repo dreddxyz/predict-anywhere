@@ -76,8 +76,15 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
     operation = openPanel(sender.tab.windowId, message.terms.slice(0, 80), true);
   if (((fromPanel && message.type === "search") || (fromPost && message.type === "post-search")) && typeof message.query === "string") {
     const query = message.query.trim();
-    if (!query || query.length > 80) { respond({error: "Enter a topic of up to 80 characters."}); return; }
+    if ((!query && fromPanel) || query.length > 80) { respond({error: "Enter a topic of up to 80 characters."}); return; }
     operation = fetchMarkets(query);
+    if (fromPost) {
+      operation = operation.then(async data => {
+        if (!query) return {...data, trending: true};
+        if (data.markets.length) return data;
+        return {...await fetchMarkets(""), trending: true};
+      });
+    }
   }
   if (!operation) return;
   operation.then(data => respond({data}), error => respond({error: error.message || "Market lookup failed."}));

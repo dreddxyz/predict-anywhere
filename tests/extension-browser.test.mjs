@@ -37,6 +37,7 @@ test("unpacked extension loads, matches a public X fixture once, rejects DMs and
       globalThis.fetch = async input => {
         const url = new URL(input);
         globalThis.probeRequests.push(url.href);
+        if (url.searchParams.get("q") === "unlisted") return Response.json({provider:"Jupiter Predict", markets:[]});
         if (url.searchParams.get("q") === "offline") return new Response(null, {status: 503});
         if (url.searchParams.get("q") === "solana") return Response.json({provider:"Jupiter Predict", markets:[{...fixture,id:"POLY-777",title:"Will Ethereum achieve ETF approval?"},fixture]});
         const markets = url.searchParams.has("q")
@@ -78,8 +79,11 @@ test("unpacked extension loads, matches a public X fixture once, rejects DMs and
     assert.deepEqual(await worker.evaluate(() => globalThis.probeRequests), []);
     const pagesBefore = browser.pages().length;
     await clickClosedButton("Find prediction markets");
+    await waitForText("Will Ethereum achieve ETF approval?");
+    assert.doesNotMatch(await dom(), /Will Solana achieve ETF approval\?/);
+    await clickClosedButton("More markets");
     await waitForText("Will Solana achieve ETF approval?");
-    assert.doesNotMatch(await dom(), /Will Ethereum achieve ETF approval/);
+    await waitForText("2 of 2");
     assert.equal(browser.pages().length, pagesBefore);
     assert.equal(await worker.evaluate(() => globalThis.openedPanel), false);
     function findSide(node,side) {
@@ -218,6 +222,10 @@ test("unpacked extension loads, matches a public X fixture once, rejects DMs and
     assert.equal(await hosts.count(), 1);
     assert.deepEqual(await worker.evaluate(() => globalThis.probeRequests), [publicOrigin+"/api/markets?q=solana"]);
     await clickClosedButton("More markets");
+    await waitForText("1 of 2");
+    await waitForText("Will Ethereum achieve ETF approval?");
+    assert.equal(await worker.evaluate(() => globalThis.openedPanel), false);
+    await clickClosedButton("Open sidebar");
     await worker.evaluate(async () => {
       for (let i=0; i<80; i++) {
         const entries = Object.values(await chrome.storage.session.get(null));
@@ -226,20 +234,34 @@ test("unpacked extension loads, matches a public X fixture once, rejects DMs and
       }
       throw Error("No related-market query from the matched card");
     });
-    const setPost = text => page.locator("[data-testid=tweetText]").evaluate((el,value) => { el.textContent = value; }, text);
+    async function setPost(text) {
+      const previous = await hosts.first().elementHandle();
+      await page.locator("[data-testid=tweetText]").evaluate((el,value) => { el.textContent = value; }, text);
+      await page.waitForFunction(host => !host.isConnected, previous);
+      await previous.dispose();
+      await hosts.first().waitFor({state:"attached"});
+    }
     await setPost("offline");
     await waitForText("Find prediction markets");
     await clickClosedButton("Find prediction markets");
     await waitForText("Try again");
     await clickClosedButton("Try again");
     await waitForText("Try again");
+    await setPost("unlisted");
+    await waitForText("Find prediction markets");
+    await clickClosedButton("Find prediction markets");
+    await waitForText("Trending on Jupiter");
+    await waitForText("Will Solana achieve ETF approval?");
     await setPost("Local transport update");
     await page.waitForFunction(() => !!document.querySelector("[data-predict-anywhere]"));
     await page.waitForTimeout(300);
     assert.match(await dom(), /Find prediction markets/);
     await clickClosedButton("Find prediction markets");
-    await waitForText("No clear match for this post.");
+    await waitForText("1 of 10");
+    await waitForText("Will Solana achieve ETF approval? · 0");
     await clickClosedButton("More markets");
+    await waitForText("Will Solana achieve ETF approval? · 1");
+    await clickClosedButton("Open sidebar");
     const prepared = await worker.evaluate(async () => Object.values(await chrome.storage.session.get(null)).map(entry => entry.terms));
     assert.ok(prepared.includes("local transport"));
     if (await worker.evaluate(() => !!chrome.sidePanel.onOpened)) {

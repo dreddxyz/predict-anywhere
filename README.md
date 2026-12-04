@@ -7,13 +7,13 @@ We're not building another prediction market. We're building the distribution la
 
 For a one-minute tour, choose **Explore live markets**. Inspect the first contract's expiry and rules, then click **YES** or **NO** for the order window. The settlement disclosure links to a recorded public mainnet fill. Choose **Try interactive demo** to open the [standalone practice page](https://predict-anywhere.don-rail-a217ad.workers.dev/demo/). [Live market lab](https://predict-anywhere.don-rail-a217ad.workers.dev/demo/#live-markets)
 
-Find the prediction market behind a news story without interrupting your reading. Predict Anywhere matches public X posts on-device, lets you look up a selected headline from another site and carries the contract and your selected side into a first-party order ticket. The web lab makes the review flow accessible to a judge with an empty wallet. [Live demo](https://predict-anywhere.don-rail-a217ad.workers.dev) · [Chrome extension ZIP](https://predict-anywhere.don-rail-a217ad.workers.dev/downloads/predict-anywhere-chrome.zip)
+Find the prediction market behind a news story without interrupting your reading. Predict Anywhere extracts a search topic from public X posts on-device, lets you look up a selected headline from another site and carries the contract and your selected side into a first-party order ticket. The web lab makes the review flow accessible to a judge with an empty wallet. [Live demo](https://predict-anywhere.don-rail-a217ad.workers.dev) · [Chrome extension ZIP](https://predict-anywhere.don-rail-a217ad.workers.dev/downloads/predict-anywhere-chrome.zip)
 
 ## Try it
 
 1. Open **Try interactive demo**. Select a sample post and run the match. Choose YES or NO, enter a practice USDC amount, review the simulated order and approve or reject it.
 2. Switch to **Live markets**. Search `Fed Decision in December` or `Solana`. Read the independent buy offers and resolution rules. Click a side on the market card, enter at least 5 USDC or JupUSD and click **Preview Jupiter quote** for live contract quantity, estimated trading fees and conditional payout. Connect your Solana wallet for a separate signable order. Each order requires explicit wallet approval.
-3. Download and unzip the extension. In desktop Chrome 116 or later, open `chrome://extensions`, enable **Developer mode**, then **Load unpacked** and select the extracted directory. Reload X and click **Find prediction markets** under a post. A clear match shows **YES** and **NO** inline. **More markets** opens related results in the sidebar. On other news sites, right-click a selected headline. The contextual menu lets you edit the suggested search before sending it. [Extension guide](docs/EXTENSION.md)
+3. Download and unzip the extension. In desktop Chrome 116 or later, open `chrome://extensions`, enable **Developer mode**, then **Load unpacked** and select the extracted directory. Reload X and click **Find prediction markets** under a post. The first Jupiter result shows **YES** and **NO** inline. **More markets** cycles through the other results under the post. **Open sidebar** shows the topic search in a panel. On other news sites, right-click a selected headline. The contextual menu lets you edit the suggested search before sending it. [Extension guide](docs/EXTENSION.md)
 
 ## Architecture
 
@@ -21,13 +21,12 @@ Find the prediction market behind a news story without interrupting your reading
 flowchart LR
   Feed["Click under an X post"] --> Topic["Extract short topic"]
   Topic --> Worker
-  Feed --> Local["Compare returned contracts with post on device"]
+  Worker --> Local["Open markets in provider order"]
   Headline["Selected headline"] --> Edit["Review search terms"]
   Local --> Card["Inline market card"]
   Edit --> Worker["Cloudflare Worker"]
   Web["Web market search"] --> Worker
   Worker <-->|"Read public events and buy offers"| Jupiter["Jupiter Prediction API"]
-  Worker --> Local
   Worker --> Results["Live results"]
   Card --> Ticket["Order ticket on Predict Anywhere"]
   Results --> Ticket

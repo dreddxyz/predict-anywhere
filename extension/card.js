@@ -102,48 +102,66 @@
     const more = element("button", "More markets");
     const status = element("div", undefined, "meta");
     status.setAttribute("role", "status");
-    more.hidden = true;
-    find.type = more.type = "button";
-    find.title = terms ? "Search Jupiter for " + terms : "Check this post for a matching market";
-    more.title = "Browse related markets in the side panel";
-    more.onclick = async event => {
+    const panel = element("button", "Open sidebar");
+    const result = element("div");
+    let markets = [];
+    let index = 0;
+    let data;
+    let trending = false;
+    find.type = more.type = panel.type = "button";
+    more.hidden = panel.hidden = true;
+    find.title = terms ? "Search Jupiter for " + terms : "Browse trending markets";
+    more.title = "Show the next market under this post";
+    panel.onclick = async event => {
       if (!event.isTrusted || !isCurrent()) return;
       try {
         const reply = await chrome.runtime.sendMessage({type: "open", terms});
         if (!reply || reply.error) throw Error();
       } catch { status.textContent = "Could not open the side panel. Try again."; }
     };
+    function showMarket() {
+      const current = markets[index];
+      markets = markets.filter(m => PredictMarkets.validMarket(m));
+      index = Math.max(0, markets.indexOf(current));
+      more.hidden = markets.length < 2;
+      if (!markets.length) {
+        result.replaceChildren();
+        status.textContent = "No open markets are available right now.";
+        find.hidden = false;
+        find.textContent = "Try again";
+        return;
+      }
+      const label = trending ? "Trending on Jupiter" : "Results for “" + terms + "”";
+      status.textContent = label + " · " + (index + 1) + " of " + markets.length;
+      result.replaceChildren(marketCard(markets[index], data.provider, "", data.origin));
+    }
+    more.onclick = event => {
+      if (!event.isTrusted || !isCurrent() || !markets.length) return;
+      index = (index + 1) % markets.length;
+      showMarket();
+    };
     find.onclick = async event => {
       if (!event.isTrusted || find.disabled || !isCurrent()) return;
       find.disabled = true;
-      status.textContent = "Checking this post for a matching market…";
+      status.textContent = "Looking up open markets…";
       try {
-        let match;
-        let data;
-        if (terms) {
-          const reply = await chrome.runtime.sendMessage({type: "post-search", query: terms});
-          if (!isCurrent()) return;
-          if (!reply?.data || reply.error) throw Error(reply?.error || "Market lookup failed.");
-          data = reply.data;
-          match = PredictMarkets.rank(postText, data.markets)[0];
-        }
-        if (match) {
-          const card = marketCard(match.market, data.provider, "", data.origin);
-          find.replaceWith(card);
-          status.textContent = "";
-        } else {
-          find.remove();
-          status.textContent = "No clear match for this post.";
-        }
+        const reply = await chrome.runtime.sendMessage({type: "post-search", query: terms});
+        if (!isCurrent()) return;
+        if (!reply?.data || reply.error) throw Error(reply?.error || "Market lookup failed.");
+        data = reply.data;
+        markets = data.markets;
+        trending = data.trending;
+        index = 0;
+        find.hidden = true;
+        showMarket();
       } catch (error) {
         if (!isCurrent()) return;
-        find.disabled = false;
         find.textContent = "Try again";
         status.textContent = error.message || "Market lookup failed.";
-      }
-      more.hidden = false;
+      } finally { find.disabled = false; }
+      panel.hidden = false;
     };
-    shadow.append(find, status, more);
+    shadow.append(find, status, result, more, panel);
     return host;
   }
   globalThis.PredictCards = {marketCard, searchAction};
