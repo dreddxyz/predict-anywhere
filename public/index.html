@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="Find Solana prediction markets in the stories you already read. Explore real markets on Jupiter or try a simulated trade in the Market Lab.">
+  <title>Predict Anywhere — The internet is your prediction market</title>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/arrival.js" as="script">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/install-dialog.js"></script>
+  <script type="module" src="/wallet-ui.js"></script>
+</head>
+<body id="top">
+<dialog class="brand-intro" aria-label="Predict Anywhere introduction">
+  <img class="intro-instrument" src="/assets/radar-original.png" width="1536" height="1024" alt="" aria-hidden="true">
+  <div class="intro-perimeter" aria-hidden="true">
+    <div class="intro-contact north-west"></div><div class="intro-contact north-east"></div>
+    <div class="intro-contact south-east"></div><div class="intro-contact south-west"></div>
+  </div>
+  <div class="intro-stage">
+    <div class="intro-wordmark"><svg class="radar-mark" aria-hidden="true" width="35" height="35" viewBox="0 0 42 42"><use href="/assets/mark.svg#rings"/><use class="radar-sector" href="/assets/mark.svg#sector"/><use href="/assets/mark.svg#points"/></svg><span>Predict Anywhere</span></div>
+    <button type="button" class="intro-start" autofocus>Get started <span aria-hidden="true">→</span></button>
+  </div>
+</dialog>
+<script src="/arrival.js"></script>
+<a class="skip" href="#main">Skip to content</a>
+<!-- include:mast -->
+<main id="main">
+  <section class="hero" aria-labelledby="headline">
+    <div class="hero-body wrap">
+      <div class="hero-copy">
+        <p class="network"><svg aria-hidden="true"><use href="#solana"/></svg>Prediction markets on Solana</p>
+        <h1 id="headline">The internet is<br>your <span>prediction<br>market.</span></h1>
+        <p class="intro">Discover prediction markets in the news and social posts you already read. Follow a story straight to its market on Solana.</p>
+        <div class="hero-actions"><a class="button primary" href="/demo/#live-markets">Explore live markets</a><a class="button secondary" href="/demo/"><svg aria-hidden="true"><use href="#play"/></svg>Try interactive demo</a></div>
+      </div>
+      <figure class="lens">
+        <img class="lens-art" src="/assets/radar-original.png" width="1536" height="1024" alt="" fetchpriority="high">
+        <figcaption class="signal-card">
+          <a class="signal-first" href="/demo/?topic=Solana">
+            <span class="sample-label"><svg class="radar-mark" aria-hidden="true" width="17" height="17" viewBox="0 0 42 42"><use href="/assets/mark.svg#rings"/><use class="radar-sector" href="/assets/mark.svg#sector"/><use href="/assets/mark.svg#points"/></svg>Sample market</span>
+            <strong>Will SOL close above $200?</strong>
+            <span class="sample-data"><span>Jun 30, 2027</span><b>YES 64¢</b><b>NO 36¢</b></span>
+          </a>
+          <a class="signal-second" href="/demo/?topic=Monetary+policy">
+            <span class="sample-label"><svg class="radar-mark" aria-hidden="true" width="17" height="17" viewBox="0 0 42 42"><use href="/assets/mark.svg#rings"/><use class="radar-sector" href="/assets/mark.svg#sector"/><use href="/assets/mark.svg#points"/></svg>Sample market</span>
+            <strong>Will the Fed cut rates?</strong>
+            <span class="sample-data"><span>Jun 2027</span><b>YES 43¢</b><b>NO 57¢</b></span>
+          </a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="how" class="how wrap" aria-labelledby="how-title">
+    <div class="how-heading"><p class="kicker">How it works</p><h2 id="how-title">From post to position.</h2></div>
+    <div class="steps">
+      <article><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18v13H3zM3 9h18M6 7.3h.1m2.5 0h.1M7 12.5h9m-9 3H13"/></svg></span><h3>Read the story</h3><p>Browse X or highlight a headline on a news site you already follow.</p></article>
+      <article><span class="step-icon"><svg class="radar-mark" aria-hidden="true" width="25" height="25" viewBox="0 0 42 42"><use href="/assets/mark.svg#rings"/><use class="radar-sector" href="/assets/mark.svg#sector"/><use href="/assets/mark.svg#points"/></svg></span><h3>Find the market</h3><p>See matching questions, current YES and NO offers, and the rules that decide the outcome.</p></article>
+      <article><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h16v12h-16zM5.5 7.5V5l12-2v4.5M20 11h-5v5h5m-2.5-2.5h.1"/></svg></span><h3>Choose your side</h3><p>Choose YES or NO, enter an amount and review a live Jupiter quote before signing in your wallet.</p></article>
+    </div>
+  </section>
+  <section id="extension" class="extension-feature wrap" aria-labelledby="extension-heading">
+    <div class="extension-copy">
+      <p class="kicker"><svg aria-hidden="true"><use href="#chrome"/></svg>Chrome extension</p>
+      <h2 id="extension-heading">Put the radar in your feed.</h2>
+      <p>Spot a matching market under an X post and open its order window right there.</p>
+      <button class="extension-link" type="button" data-install commandfor="install" command="show-modal" aria-haspopup="dialog">Get extension <span aria-hidden="true">↗</span></button>
+    </div>
+    <div class="feed-preview" aria-hidden="true">
+      <div class="feed-byline"><span>ND</span><strong>Network Desk</strong><small>Sample post</small></div>
+      <p>Can SOL close above $200 by June 30?</p>
+      <div class="preview-match"><img src="/assets/mark.svg" width="21" height="21" alt=""> <strong>Market found</strong><span class="sample-data"><b>YES 64¢</b><b>NO 36¢</b></span></div>
+    </div>
+  </section>
+  <section class="faq wrap" aria-labelledby="notes"><div><p class="kicker">Product notes</p><h2 id="notes">Under the hood.</h2></div>
+    <div class="questions">
+      <details><summary>Why Solana?</summary><p>Jupiter brings prediction markets to Solana. Select a live contract to review a Jupiter order funded with USDC or JupUSD.</p></details>
+      <details><summary>Who controls my wallet?</summary><p>You do. The lab uses a practice wallet. For a live order, connect your Solana wallet here. Jupiter checks eligibility and your wallet asks you to sign. Predict Anywhere never takes custody of your funds.</p></details>
+      <details><summary>What happens to the posts I read?</summary><p>When you click Find prediction markets, the extension searches a short topic and compares the results with the post on your device. The extension does not request browsing history or wallet keys.</p></details>
+      <details><summary>Can I use my Jupiter balance?</summary><p>Connect the Solana wallet that holds your USDC or JupUSD. Your public Jupiter profile shows trading activity. Each purchase requires wallet approval.</p></details>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap foot"><a class="wordmark" href="#top"><svg class="radar-mark" aria-hidden="true" width="30" height="30" viewBox="0 0 42 42"><use href="/assets/mark.svg#rings"/><use class="radar-sector" href="/assets/mark.svg#sector"/><use href="/assets/mark.svg#points"/></svg>Predict Anywhere</a><a href="/demo/">Demo</a><button type="button" data-install commandfor="install" command="show-modal" aria-haspopup="dialog">Extension</button></div></footer>
+  <!-- include:install -->
+</body></html>

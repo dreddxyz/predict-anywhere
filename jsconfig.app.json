@@ -1,0 +1,7 @@
+{
+  "extends": "./jsconfig.json",
+  "compilerOptions": {
+    "strict": false
+  },
+  "include": ["public/demo.js", "public/live-markets.js", "worker/index.mjs", "extension/market.js", "types/market.d.ts"]
+}

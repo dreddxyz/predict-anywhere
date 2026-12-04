@@ -1,0 +1,11 @@
+node_modules/
+.wrangler/
+dist/
+artifacts/
+.env
+.dev.vars
+.env.*
+!.env.example
+.dev.vars.*
+*.pem
+*.key

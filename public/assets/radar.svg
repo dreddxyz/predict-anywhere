@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 510" fill="none">
+  <defs>
+    <linearGradient id="titanium" x1="0" y1="0" x2="1" y2=".65" gradientUnits="objectBoundingBox">
+      <stop stop-color="#23172e"/><stop offset=".14" stop-color="#c5abc8"/><stop offset=".22" stop-color="#493153"/><stop offset=".43" stop-color="#120c20"/><stop offset=".62" stop-color="#775973"/><stop offset=".72" stop-color="#f8cade"/><stop offset=".76" stop-color="#895770"/><stop offset=".88" stop-color="#33253e"/><stop offset="1" stop-color="#a586a6"/>
+    </linearGradient>
+    <linearGradient id="rim-light" x2=".95" y2=".25"><stop stop-color="#e2bfef"/><stop offset=".18" stop-color="#705476"/><stop offset=".38" stop-color="#2b2132"/><stop offset=".59" stop-color="#a397b3"/><stop offset=".83" stop-color="#f7c7da"/><stop offset="1" stop-color="#634862"/></linearGradient>
+    <radialGradient id="glass" cx=".40" cy=".33" r=".77"><stop stop-color="#35203e"/><stop offset=".45" stop-color="#25162f"/><stop offset=".77" stop-color="#120c19"/><stop offset=".91" stop-color="#2f1e39"/><stop offset=".96" stop-color="#19101f"/><stop offset="1" stop-color="#452b4a"/></radialGradient>
+    <linearGradient id="grid" x2="1" y2="1"><stop stop-color="#6c4d76"/><stop offset=".36" stop-color="#b497c6"/><stop offset=".55" stop-color="#54415d"/><stop offset=".8" stop-color="#9983aa"/><stop offset="1" stop-color="#54345e"/></linearGradient>
+    <radialGradient id="gem" cx=".34" cy=".22" r=".84"><stop stop-color="#fff5ff"/><stop offset=".13" stop-color="#ddbcf9"/><stop offset=".42" stop-color="#9868bb"/><stop offset=".72" stop-color="#412650"/><stop offset=".88" stop-color="#271833"/><stop offset="1" stop-color="#a181ba"/></radialGradient>
+    <linearGradient id="fan" gradientUnits="userSpaceOnUse" x1="-118" y1="0" x2="0" y2="0"><stop stop-color="#9347e0" stop-opacity="0"/><stop offset=".56" stop-color="#ad61ff" stop-opacity=".08"/><stop offset="1" stop-color="#cf8fff" stop-opacity=".43"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#fff2ff"/><stop offset=".12" stop-color="#e7bcff"/><stop offset=".24" stop-color="#ba66ff" stop-opacity=".85"/><stop offset="1" stop-color="#b457ff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="beam-edge"><stop stop-color="#df9fff" stop-opacity="0"/><stop offset="1" stop-color="#eabaff" stop-opacity=".35"/></linearGradient>
+    <radialGradient id="edge-reflection" cx=".09" cy=".35" r=".96"><stop stop-color="#dc97ed" stop-opacity=".24"/><stop offset=".18" stop-color="#8f55b4" stop-opacity=".06"/><stop offset=".53" stop-color="#17101d" stop-opacity="0"/><stop offset=".86" stop-color="#d476ac" stop-opacity=".08"/><stop offset="1" stop-color="#ffa5c6" stop-opacity=".27"/></radialGradient>
+    <linearGradient id="glass-glint" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#f8d3ff" stop-opacity=".23"/><stop offset=".18" stop-color="#b07fce" stop-opacity=".075"/><stop offset=".53" stop-color="#ba96cb" stop-opacity="0"/></linearGradient>
+    <g id="contact"><circle r="13" fill="url(#halo)"/><circle r="2.4" fill="#f3d9ff"/></g>
+    <g id="base">
+      <circle cy="17" r="301" fill="#15101c" stroke="#382a41" stroke-width="2"/>
+      <circle cy="12" r="301" fill="url(#titanium)" stroke="#ae86ac" stroke-width="1.25"/>
+      <circle cy="7" r="301" fill="#211626" stroke="#3b2b40" stroke-width="2"/>
+      <circle r="302" fill="url(#titanium)" stroke="url(#rim-light)" stroke-width="2.2"/>
+      <circle r="297" fill="#261b30" stroke="#34283c" stroke-width="2"/>
+      <circle r="293" stroke="url(#rim-light)" stroke-width="1.6"/>
+      <circle r="287" stroke="#b09cc0" stroke-opacity=".72" stroke-width="6" pathLength="360" stroke-dasharray=".22 1.78"/>
+      <circle r="285" stroke="#dbc8e9" stroke-width="11" pathLength="360" stroke-dasharray=".38 9.62"/>
+      <circle r="278" fill="url(#glass)" stroke="url(#titanium)" stroke-width="3"/>
+      <circle r="276" fill="url(#edge-reflection)"/>
+      <path d="M-266-65A274 274 0 0 1 227-153Q-16-68-267 75A277 277 0 0 1-266-65Z" fill="url(#glass-glint)"/>
+      <circle r="274" stroke="#54385e" stroke-width="1.2"/>
+      <circle r="271" stroke="#8c6996" stroke-opacity=".6"/>
+      <g stroke="url(#grid)" stroke-width="1.25">
+        <circle r="221"/><circle r="164"/><circle r="108"/><circle r="53"/>
+      </g>
+      <path d="M-271 0H271M0-271V271M-192-192 192 192M-192 192 192-192" stroke="#b898cf" stroke-opacity=".5" stroke-width="1"/>
+      <path d="M-269-47a273 273 0 0 1 98-166M164-222a276 276 0 0 1 104 147" stroke="#f5d2f9" stroke-opacity=".62" stroke-width="2"/>
+      <use href="#contact" x="-161" y="58"/><use href="#contact" x="-102" y="-160"/><use href="#contact" x="146" y="-91"/><use href="#contact" x="172" y="109"/><use href="#contact" x="-24" y="196"/>
+    </g>
+    <g id="beam">
+      <path d="M0 0-117-247A273 273 0 0 1 0-273Z" fill="url(#fan)"/>
+      <path d="M0 0-21-272A273 273 0 0 1 0-273Z" fill="url(#beam-edge)"/>
+      <path d="M0 0V-273" stroke="#bc6bff" stroke-width="7" stroke-opacity=".17"/>
+      <path d="M0 0V-273" stroke="#e9b5ff" stroke-width="2.4"/>
+      <circle cy="-273" r="25" fill="url(#halo)" opacity=".55"/>
+      <circle cy="-273" r="14" fill="url(#halo)"/>
+    </g>
+    <g id="hub">
+      <circle cy="6" r="35" fill="#211528" stroke="url(#rim-light)" stroke-width="2"/>
+      <circle r="35" fill="url(#titanium)" stroke="#d4b8dd" stroke-width="1.5"/>
+      <circle r="30" fill="url(#gem)" stroke="#39253f" stroke-width="2"/>
+      <path d="M-24-14a28 28 0 0 1 31-12" stroke="#fbe4ff" stroke-width="2.3" stroke-linecap="round"/>
+    </g>
+  </defs>
+</svg>

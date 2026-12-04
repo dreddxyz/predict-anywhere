@@ -1,0 +1,66 @@
+.ticket{max-width:620px;margin:0 auto;padding:clamp(20px,5vw,48px) 18px}.ticket section{margin-top:24px;padding:clamp(18px,5vw,32px);border:1px solid #443853;background:radial-gradient(ellipse at 100% 0,#2a1c40,transparent 58%),#121117;border-radius:20px;box-shadow:0 12px 64px #38146322}.ticket h1{font-size:clamp(24px,5vw,38px);letter-spacing:-.04em;line-height:1.15;margin:12px 0}.ticket h2{font-size:20px}.ticket :is(p,small,summary){color:#c6c1d0}.ticket details{margin:12px 0}.ticket #rules,.ticket #summary{white-space:pre-line}.ticket fieldset{margin:24px 0 8px;padding:0;border:0;display:grid;gap:12px}.ticket legend{font-weight:650;margin-bottom:12px}.ticket label{display:grid;gap:4px;font-size:14px}.ticket :is(input,select,button){padding:10px 12px;border:1px solid #554766;border-radius:8px;font:inherit;color:#fff;background:#1a1622;max-width:100%}.ticket button{cursor:pointer}.ticket :is(#prepare,#approve){background:#ba9bff;color:#160c24;font-weight:650}.ticket :disabled{opacity:.55;cursor:default}.ticket #status{margin:16px 0}.ticket .back,.ticket #explorer{color:#d0b6ff;text-decoration:underline}.ticket #review,.ticket #receipt{margin-top:16px}.ticket #summary{margin:12px 0}.ticket section{overflow-wrap:anywhere}.ticket :focus-visible{outline:2px solid #cfafff;outline-offset:3px}
+
+#order-window {width:min(540px,calc(100% - 24px));height:min(820px,92dvh);max-height:92dvh;scrollbar-gutter:stable;margin:auto;padding:0;border:1px solid #554565;border-radius:20px;background:#151219;color:#fff;box-shadow:0 24px 96px #000b;overscroll-behavior:contain}
+#order-window::backdrop {background:#08070bba;backdrop-filter:blur(4px)}
+body:has(#order-window[open]) {overflow:hidden}
+.ticket-dialog-bar {position:sticky;top:0;height:0;display:flex;justify-content:flex-end;z-index:1}
+.ticket-dialog-bar button {margin:9px 10px 0 0;width:38px;height:38px;border:1px solid #685972;border-radius:50%;background:#231e29;color:#fff;font-size:23px;cursor:pointer}
+#order-window .ticket {padding:0}
+.ticket section {margin:0;padding:24px;border-radius:17px}
+#order-window section {border:0;box-shadow:none;padding-top:20px}
+.ticket .ticket-brand {display:flex;align-items:center;gap:7px;padding-right:28px;color:#c7acff;font-size:14px;font-weight:650}
+.ticket .ticket-brand small {margin-left:auto;font-size:11px;color:#c3b9cf}
+#order-window .ticket-brand {padding-right:36px}
+.ticket #market {font-size:clamp(20px,4vw,27px);margin:16px 0 4px}
+.ticket #timing,.ticket details {font-size:12px}
+.ticket .probability {display:flex;align-items:baseline;gap:8px;margin:12px 0 0;color:#c9c4ce;font-size:12px}
+.probability strong {font-size:32px;color:#4ade80;letter-spacing:-.05em}
+.ticket .history {margin:7px 0 16px}
+.history canvas {width:100%;height:90px}
+.history figcaption {color:#ada6b7;font-size:11px}
+.ticket fieldset {margin:8px 0;gap:10px;min-width:0}
+.ticket .sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.side-group,.market-sides,.ticket .funding {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ticket .choice {position:relative;display:block;cursor:pointer}
+.ticket .choice input {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.choice span,.market-sides :is(button,span) {display:flex;align-items:center;justify-content:center;gap:6px;min-height:54px;padding:8px;border:1px solid var(--tone);border-radius:11px;background:var(--wash);color:var(--tone);font:750 18px/1.2 Inter,system-ui,sans-serif}
+.choice.yes,.market-sides .yes {--tone:#65e29b;--wash:#183326;--fill:#4ade80}
+.choice.no,.market-sides .no {--tone:#ff969e;--wash:#391f29;--fill:#ff858e}
+.ticket .choice small,.market-sides small {font:600 14px/1.2 Inter,system-ui,sans-serif;color:inherit}
+.choice input:checked + span {background:var(--fill);color:#110f14;border-color:var(--fill)}
+.choice input:checked + span::before {content:"✓" / "";font-size:15px}
+.choice input:focus-visible + span {outline:3px solid white;outline-offset:2px}
+.ticket .funding input,.ticket .funding select {min-width:0;width:100%}
+.ticket .payout {display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:#d4ccd9}
+.market-sides {margin:14px 0 12px}
+.market-sides button,.market-title {cursor:pointer}
+.market-sides button:hover {background:var(--fill);color:#110f14}
+.market-title {border:0;background:transparent;color:inherit;font:inherit;line-height:inherit;text-align:left;padding:0}
+.market-title:hover {text-decoration:underline;text-underline-offset:3px}
+.ticket #account:empty,.ticket #balance:empty,.ticket #stats:empty {display:none}
+
+.ticket .order-actions {position:sticky;bottom:0;z-index:1;display:grid;gap:4px;padding:8px 0;background:#141117;box-shadow:0 -4px 12px #141117cc}
+.ticket .order-actions #status {margin:0;font-size:12px;line-height:1.35}
+.ticket .wallet-stats:not(:has([hidden])) {display:grid;justify-items:start;gap:5px;margin:12px 0}
+.ticket .wallet-stats #profile {border:0;background:transparent;color:#cbb3e5;padding:4px 0;text-decoration:underline;font-size:13px}
+.ticket #account {font-size:13px}
+.ticket #review {scroll-margin:44px}
+
+.ticket .history canvas {display:block}
+.ticket .history canvas[hidden] {display:block;visibility:hidden}
+.ticket-loading {margin:0;padding:24px;color:var(--muted)}
+.ticket section[hidden] {display:none}
+
+/* The extension opens this document directly in a native Chrome popup. */
+html:has(#trade-page) {scrollbar-gutter:auto}
+#trade-page {
+  width:100%; height:100dvh; overflow-y:auto; overscroll-behavior:contain;
+  scrollbar-gutter:stable; padding:clamp(16px,4vw,24px);
+  background:radial-gradient(ellipse at 100% 0,#2a1c40,transparent 58%),#121117;
+}
+#trade-page section {padding:0;border:0;background:transparent;box-shadow:none}
+#trade-page .ticket-loading {padding:0}
+.ticket .history figcaption {min-block-size:2lh}
+@media (prefers-reduced-motion:no-preference) {
+  #trade-page section:not([hidden]) {animation:surface-in 180ms ease-out backwards}
+}

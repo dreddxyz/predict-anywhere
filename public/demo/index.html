@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="Try a prediction with practice USDC or explore live Jupiter markets on Solana.">
+  <title>Interactive Demo — Predict Anywhere</title>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/lab-mode.js"></script>
+  <script type="module" src="/install-dialog.js"></script>
+  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/demo.css">
+  <link rel="stylesheet" href="/trade.css"><script type="module" src="/demo.js"></script>
+  <script type="module" src="/live-markets.js"></script>
+  <script type="module" src="/ticket-dialog.js"></script>
+  <script type="module" src="/wallet-ui.js"></script>
+</head>
+<body>
+<a class="skip" href="#lab">Skip to market lab</a>
+<!-- include:mast -->
+<main id="lab" tabindex="-1">
+  <nav class="lab-modes" aria-label="Market lab mode">
+    <a href="#simulation" aria-current="page">Simulation</a><a href="#live-markets">Live markets</a>
+  </nav>
+  <section id="demo" class="demo-section" aria-labelledby="demo-title">
+  <div class="pa-demo-wrap">
+    <header class="pa-demo-head"><div><p class="pa-demo-kicker">Interactive demo</p><h1 id="demo-title">Follow the signal.</h1></div>
+      <p>Pick a sample post and try a prediction with 100 practice USDC.</p></header>
+    <div class="pa-lab">
+      <div class="pa-lab-bar"><strong>Simulation</strong><span class="pa-env">Practice funds</span></div>
+      <div id="pa-sample" class="pa-columns">
+        <div class="pa-feed">
+          <label class="pa-caption" for="pa-post-picker">Sample feed</label>
+          <select id="pa-post-picker"></select>
+          <article class="pa-post">
+            <header><span class="pa-avatar" aria-hidden="true"></span><div><strong class="pa-author"></strong><small class="pa-handle"></small></div></header>
+            <p class="pa-post-text"></p><footer>Illustrative post</footer>
+            <div class="pa-ticket" aria-label="Market and order"></div>
+          </article>
+          <div class="pa-analyze"></div>
+        </div>
+      </div>
+    </div>
+    <div class="pa-announce" role="status"></div>
+  </div>
+  </section>
+  <section id="live-panel" class="demo-section" aria-labelledby="live-title">
+    <div class="pa-demo-wrap">
+      <header class="pa-demo-head"><div><p class="pa-demo-kicker">Jupiter · Mainnet</p><h1 id="live-title">Live markets.</h1></div>
+        <p>Choose YES or NO and preview a live Jupiter quote. Connect a wallet to trade.</p></header>
+      <div class="pa-lab">
+      <div id="pa-live" class="pa-live">
+        <form class="pa-search"><label class="pa-caption" for="pa-query">Search provider markets</label>
+          <div><input id="pa-query" type="search" value="Solana" maxlength="100" placeholder="Search a topic, e.g. Bitcoin"><button type="submit" class="pa-primary">Search markets</button></div>
+        </form>
+        <p class="pa-live-status" role="status">Search a topic or leave the field empty for trending markets.</p>
+        <details class="pa-details"><summary>How can I verify Solana settlement?</summary><p>This recorded example shows a public Jupiter order that was partially filled. Its fill transaction finalized on Solana mainnet at slot 477505083. The example is independent of your search or practice balance.</p>
+          <a href="https://explorer.solana.com/tx/J3aSPA2aojQpXJy4nagLizEP7qSKxtMihWrNMgw9yd3mAZv38WSR8ow12Niqhaf6fPws53FcPhTY8RHhfTYMXJm" target="_blank" rel="noopener noreferrer">Inspect the recorded fill in Solana Explorer</a></details>
+        <div class="pa-results" aria-busy="true"></div>
+        <div class="market-placeholders" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap foot"><a href="/#top">← Back to home</a></div></footer>
+<!-- include:install -->
+<dialog id="order-window" aria-label="Live prediction order"><div class="ticket-dialog-bar"><button type="button" aria-label="Close order" autofocus>×</button></div><div class="ticket"></div></dialog>
+</body></html>
