@@ -50,6 +50,7 @@ try {
     await feature.getByRole("button",{name:"Get extension"}).click();
     await page.locator("#install[open]").waitFor();
     await page.keyboard.press("Escape");
+    await page.locator("#install").waitFor({state:"hidden"});
     assert.ok(await feature.getByRole("button").evaluate(el=>el === document.activeElement));
     if (width === 1440 || width === 390) await feature.screenshot({path:"artifacts/extension-feature-"+width+".png"});
     await page.getByRole("link", {name:"Explore live markets"}).click();
