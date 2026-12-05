@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import worker from "../worker/index.mjs";
 
 const dist = fileURLToPath(new URL("../dist/", import.meta.url));
-const types = { ".html":"text/html; charset=utf-8", ".css":"text/css", ".js":"text/javascript", ".mjs":"text/javascript", ".svg":"image/svg+xml", ".webp":"image/webp", ".png":"image/png", ".woff2":"font/woff2", ".zip":"application/zip", ".txt":"text/plain; charset=utf-8" };
+const types = { ".html":"text/html; charset=utf-8", ".css":"text/css", ".js":"text/javascript", ".mjs":"text/javascript", ".svg":"image/svg+xml", ".webp":"image/webp", ".png":"image/png", ".woff2":"font/woff2", ".zip":"application/zip", ".mp4":"video/mp4", ".txt":"text/plain; charset=utf-8" };
 const assets = {
   async fetch(request) {
     const pathname = decodeURIComponent(new URL(request.url).pathname);

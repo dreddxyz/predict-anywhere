@@ -202,12 +202,8 @@ h2{letter-spacing:-.053em}
 .foot button {border:0;background:transparent;color:var(--muted);padding:0;font:inherit;font-size:.86rem}
 .install-modal,.wallet-box {position:fixed;inset:0;margin:auto;padding:0;border:1px solid #594461;border-radius:18px;background:#151019;color:#f6efff;max-height:90dvh;max-width:calc(100% - 24px);overscroll-behavior:contain}
 .install-modal {width:min(980px,94vw);overflow:hidden}
+.install-video-link {display:table;margin-top:16px;color:#dac7ff;font-size:.95rem;text-decoration:underline;text-underline-offset:4px}
 .install-scroll {max-height:calc(90dvh - 2px);overflow:auto;overscroll-behavior:contain}
-.install-copy {align-self:start}
-.install-copy a:not(.button) {color:#d9c8ff;text-decoration:underline;text-underline-offset:3px}
-.install-modal .install-update {margin-top:24px;padding-top:16px;border-top:1px solid #44354b}
-.install-update h3 {font-size:1.04rem}
-.install-modal code {overflow-wrap:anywhere}
 .install-modal .install-shell {border:0;padding:clamp(28px,5vw,60px);padding-top:48px}
 .install-modal h2 {font-size:clamp(2rem,4.4vw,4rem);line-height:1.04;letter-spacing:-.055em}
 .install-modal::backdrop,.wallet-box::backdrop {background:#08070be0}

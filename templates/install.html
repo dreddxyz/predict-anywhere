@@ -1,23 +1,12 @@
 <dialog id="install" class="install-modal" aria-labelledby="install-title">
-  <button type="button" class="modal-x" aria-label="Close installation instructions" autofocus>×</button>
-  <div class="install-scroll">
+    <button type="button" class="modal-x" aria-label="Close installation instructions" autofocus>×</button>
+    <div class="install-scroll">
     <div class="install-shell">
-      <div class="install-copy">
-        <p class="kicker"><svg aria-hidden="true"><use href="#chrome"/></svg>Chrome extension</p>
-        <h2 id="install-title">Install in Chrome.</h2>
-        <p>This ZIP is an unpacked extension for desktop Chrome. Enable Developer mode to load it. You can also try the <a href="/demo/">web demo</a> without installing anything.</p>
-        <a class="button primary" href="/downloads/predict-anywhere-chrome.zip" download><svg aria-hidden="true"><use href="#download"/></svg>Download extension</a>
-        <p><a href="https://github.com/dreddxyz/predict-anywhere/releases/latest">Get the ZIP on GitHub ↗</a></p>
-      </div>
-      <div>
-        <ol class="install-steps">
-          <li><div><h3>Download and extract the ZIP</h3><p>Download <strong>predict-anywhere-chrome.zip</strong>. On Windows, right-click it and choose <strong>Extract All</strong>. On Mac, double-click it. Keep the extracted folder in a permanent location.</p></div></li>
-          <li><div><h3>Turn on Developer mode</h3><p>Open a new Chrome tab, paste <code>chrome://extensions</code> into the address bar and press Enter. Turn on <strong>Developer mode</strong> in the top-right corner.</p></div></li>
-          <li><div><h3>Load the extension folder</h3><p>Click <strong>Load unpacked</strong>. Select the extracted folder that directly contains <code>manifest.json</code>. If Chrome reports a missing manifest, open the next folder down and check again.</p></div></li>
-          <li><div><h3>Refresh X and try it</h3><p>Check that <strong>Predict Anywhere</strong> appears and is enabled. Refresh an X tab and click <strong>Find prediction markets</strong> under a public post. To pin it, open Chrome’s puzzle-piece menu and click the pin beside its name.</p></div></li>
-        </ol>
-        <div class="install-update"><h3>Already installed?</h3><p>Extract the latest ZIP into the same folder and replace its files. At <code>chrome://extensions</code>, click the circular reload arrow on the Predict Anywhere card, then refresh X.</p></div>
-      </div>
+      <div class="install-copy"><p class="kicker"><svg aria-hidden="true"><use href="#chrome"/></svg>Chrome extension</p><h2 id="install-title">Take the radar<br>into your feed.</h2>
+      <p>Install the unpacked hackathon build in desktop Chrome. Click YES or NO under a matching X post. Enter the amount and review the order in the popup.</p>
+      <a class="button primary" href="/downloads/predict-anywhere-chrome.zip" download><svg aria-hidden="true"><use href="#download"/></svg>Download extension</a>
+      <a class="install-video-link" href="/guides/chrome-installation.mp4" target="_blank" rel="noopener">Watch installation video ↗</a></div>
+      <ol class="install-steps"><li><div><h3>Unzip the download</h3><p>Keep the extracted folder on your computer.</p></div></li><li><div><h3>Open Chrome Extensions</h3><p>Enter <code>chrome://extensions</code> in the address bar and enable Developer mode.</p></div></li><li><div><h3>Select Load unpacked</h3><p>Choose the folder containing <code>manifest.json</code> and pin Predict Anywhere.</p></div></li></ol>
     </div>
-  </div>
-</dialog>
+    </div>
+  </dialog>
