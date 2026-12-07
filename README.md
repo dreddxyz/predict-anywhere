@@ -33,7 +33,7 @@ Find the prediction market behind a news story without interrupting your reading
 flowchart LR
   Feed["Click under an X post"] --> Topic["Extract short topic"]
   Topic --> Worker
-  Worker --> Local["Open markets in provider order"]
+  Worker --> Local["Open markets matching the post topic"]
   Headline["Selected headline"] --> Edit["Review search terms"]
   Local --> Card["Inline market card"]
   Edit --> Worker["Cloudflare Worker"]

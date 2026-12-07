@@ -57,12 +57,62 @@
     return [...new Set((clean.match(/[a-z][a-z0-9'-]*|\d+(?:\.\d+)?(?:k|m|b|%)?/g) || [])
       .map(t => canonical[t] || synonyms[t] || t).filter(t => t.length > 1 && !common.has(t)))];
   }
-  function topic(value) {
-    const words = tokens(value);
-    const keyword = words.find(t => ["bitcoin", "ethereum", "solana", "nvidia", "spacex"].includes(t));
-    if (keyword) return keyword;
-    if (words.includes("federal") && words.includes("rate")) return "Fed";
-    return words.slice(0, 4).join(" ").slice(0, 80).trim();
+  const vocabulary = new Map();
+  for (const [term, ...aliases] of globalThis.PredictBuzzwords) {
+    for (const spelling of [term, ...aliases]) vocabulary.set(spelling, term);
+  }
+  function cleanTopicText(value) {
+    return String(value || "").slice(0, 2400)
+      .replace(/https?:\/\/\S+|(?:[\w-]+\.)+[a-z]{2,}(?:[/?#]\S*)?|@[\w]+/gi, " ")
+      .replace(/['’]s\b/g, "");
+  }
+  const nonTopics = new Set("UTC GMT EST PST AM PM ATH ATL DYOR NFA GM GN LFG IMO FYI RT NFTS USD".split(" "));
+  function buzzwords(text) {
+    const words = text.match(/[$#]?[\p{L}][\p{L}\p{N}]*|\d+/gu) || [];
+    const found = new Set();
+    for (let i = 0; i < words.length; i++) {
+      const tagged = /^[$#]/.test(words[i]);
+      const raw = words[i].replace(/^[$#]/, "");
+      const first = raw.toLowerCase();
+      const named = /[a-z][A-Z]/.test(raw) || (/^[A-Z][A-Z0-9]{1,9}$/.test(raw) && !nonTopics.has(raw) && !common.has(first));
+      for (let n = Math.min(3, words.length - i); n > 0; n--) {
+        const phrase = [first, ...words.slice(i + 1, i + n)].join(" ").toLowerCase();
+        const term = vocabulary.get(phrase);
+        if (term || ((tagged || named) && n === 1)) {
+          found.add(term || first);
+          i += n - 1;
+          break;
+        }
+      }
+    }
+    return [...found];
+  }
+  function postTopics(value) {
+    const text = cleanTopicText(value);
+    const topics = buzzwords(text).filter(term => term.length <= 80);
+    if (!topics.length) {
+      const words = tokens(text).filter(t => !/^\d/.test(t));
+      const phrase = words.slice(0, 4).join(" ").slice(0, 80).trim();
+      return phrase ? [phrase] : [];
+    }
+    const related = {claude:"anthropic", anthropic:"claude", chatgpt:"openai"};
+    return [...new Set([...topics, ...topics.map(t => related[t]).filter(Boolean)])].slice(0, 4);
+  }
+  function topic(value) { return postTopics(value)[0] || ""; }
+  function matchesTopic(title, query) {
+    const text = cleanTopicText(title);
+    if (buzzwords(text).includes(query)) return true;
+    const words = new Set(tokens(text));
+    const required = tokens(query);
+    return required.length > 0 && required.every(word => words.has(word));
+  }
+  function orderForPost(post, markets) {
+    const exact = new Set(rank(post, markets).map(row => row.market.id));
+    const context = new Set(tokens(post));
+    const score = market => tokens(market.title).filter(word => context.has(word)).length;
+    return markets.map(market => ({market, exact:exact.has(market.id), overlap:score(market)}))
+      .sort((a,b) => Number(b.exact) - Number(a.exact) || b.overlap - a.overlap)
+      .map(row => row.market);
   }
   function constraints(input) {
     input = normalizeRateLanguage(input);
@@ -126,6 +176,6 @@
     return m && typeof m.id === "string" && typeof m.title === "string" && m.title.trim().length > 0 &&
       sourceURL(m.sourceUrl) && Date.parse(m.closeTime) > now && cents(m.yesCents) && cents(m.noCents);
   }
-  globalThis.PredictMarkets = { localOrigin, defaultOrigin, companionOrigin, publicFeed, sourceURL, topic, rank, validMarket };
+  globalThis.PredictMarkets = { localOrigin, defaultOrigin, companionOrigin, publicFeed, sourceURL, topic, postTopics, matchesTopic, orderForPost, rank, validMarket };
 })();
 

@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import "../extension/buzzwords.js";
 import "../extension/market.js";
 
 // An annotated, synthetic evaluation catalog. IDs refer only to these fixtures.

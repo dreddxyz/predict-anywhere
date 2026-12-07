@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import "../extension/buzzwords.js";
 import "../extension/market.js";
 
 const { topic, publicFeed, rank, sourceURL, companionOrigin, localOrigin, defaultOrigin, validMarket } = globalThis.PredictMarkets;
@@ -14,6 +15,22 @@ test("manual searches produce a bounded topic, removing links and usernames", ()
   assert.equal(topic("@person reports BTC may reach $100k according to https://example.com/hidden"), "bitcoin");
   assert.equal(topic("https://example.com/hidden @username"), "");
   assert.ok(topic("longkeyword".repeat(100)).length <= 80);
+});
+test("buzzwords and cashtags keep post order, ignore URL and handle text, and require a matching title", () => {
+  const {postTopics, matchesTopic} = globalThis.PredictMarkets;
+  assert.deepEqual(postTopics("airdrop Claude AI"), ["airdrop","claude","ai","anthropic"]);
+  assert.deepEqual(postTopics("claude’s getting a little too comfortable"), ["claude","anthropic"]);
+  assert.deepEqual(postTopics("launch $backpay today 17:00 utc get in the queue to claim $ backpay.cash/claim"), ["backpay"]);
+  assert.deepEqual(postTopics("https://foo.test/bitcoin @claude foo.xyz?topic=airdrop #ETH then $BTC"), ["ethereum","bitcoin"]);
+  assert.deepEqual(postTopics("liquid restaking on EigenLayer, then $NEWTICKER"), ["restaking","eigenlayer","newticker"]);
+  assert.deepEqual(postTopics("Jito validators test Firedancer and Alpenglow"), ["jito","validator","firedancer","alpenglow"]);
+  assert.deepEqual(postTopics("FreshProtocol launches $FRESH at 17:00 UTC"), ["freshprotocol","fresh"]);
+  assert.deepEqual(postTopics("клод и ИИ"), ["claude","ai","anthropic"]);
+  assert.deepEqual(postTopics("@claude https://example.com/bitcoin"), []);
+  assert.ok(matchesTopic("Next Claude Opus released by January?", "claude"));
+  assert.ok(matchesTopic("Will there be an artificial intelligence IPO?", "ai"));
+  assert.equal(matchesTopic("Rail strike in December?", "ai"), false);
+  assert.equal(matchesTopic("What price will Bitcoin hit?", "backpay"), false);
 });
 test("public post routes exclude private messaging on full loads and SPA navigation", () => {
   for (const route of ["/home", "/alice", "/alice/status/12345", "/search?q=x"]) assert.ok(publicFeed("https://x.com" + route));

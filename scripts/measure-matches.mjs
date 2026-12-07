@@ -1,4 +1,5 @@
 import { readFile } from "node:fs/promises";
+import "../extension/buzzwords.js";
 import "../extension/market.js";
 
 // External-validity check. Keep abstentions visible when phrasing differs from the title.

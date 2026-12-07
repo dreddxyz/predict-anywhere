@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "minimum_chrome_version": "116",
   "name": "Predict Anywhere",
-  "version": "0.4.4",
+  "version": "1.0.0",
   "description": "Find prediction markets alongside the public news and posts you read.",
   "icons": { "16": "icons/radar-16.png", "32": "icons/radar-32.png", "48": "icons/radar-48.png", "128": "icons/radar-128.png" },
   "action": { "default_title": "Find prediction markets" },
@@ -19,7 +19,7 @@
     {
       "matches": ["https://x.com/*", "https://twitter.com/*"],
       "exclude_matches": ["*://*/messages*", "*://*/i/chat*", "*://*/i/dm*", "*://*/i/grok*"],
-      "js": ["market.js", "card.js", "content.js"],
+      "js": ["buzzwords.js", "market.js", "card.js", "content.js"],
       "run_at": "document_idle"
     }
   ]

@@ -3,5 +3,5 @@
   "compilerOptions": {
     "strict": false
   },
-  "include": ["public/demo.js", "public/live-markets.js", "worker/index.mjs", "extension/market.js", "types/market.d.ts"]
+  "include": ["public/demo.js", "public/live-markets.js", "worker/index.mjs", "extension/buzzwords.js", "extension/market.js", "types/market.d.ts"]
 }

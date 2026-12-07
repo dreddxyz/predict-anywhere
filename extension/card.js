@@ -97,7 +97,8 @@
   }
   function searchAction(postText, isCurrent) {
     const {host, shadow} = shell();
-    const terms = PredictMarkets.topic(postText);
+    const topics = PredictMarkets.postTopics(postText);
+    let terms = topics[0] || "";
     const find = element("button", "Find prediction markets");
     const more = element("button", "More markets");
     const status = element("div", undefined, "meta");
@@ -107,10 +108,9 @@
     let markets = [];
     let index = 0;
     let data;
-    let trending = false;
     find.type = more.type = panel.type = "button";
     more.hidden = panel.hidden = true;
-    find.title = terms ? "Search Jupiter for " + terms : "Browse trending markets";
+    find.title = terms ? "Search Jupiter for " + terms : "Check this post for a market topic";
     more.title = "Show the next market under this post";
     panel.onclick = async event => {
       if (!event.isTrusted || !isCurrent()) return;
@@ -126,12 +126,12 @@
       more.hidden = markets.length < 2;
       if (!markets.length) {
         result.replaceChildren();
-        status.textContent = "No open markets are available right now.";
+        status.textContent = terms ? "No related open markets for “" + topics.join("”, “") + "”." : "No market topic found in this post.";
         find.hidden = false;
         find.textContent = "Try again";
         return;
       }
-      const label = trending ? "Trending on Jupiter" : "Results for “" + terms + "”";
+      const label = "Results for “" + terms + "”";
       status.textContent = label + " · " + (index + 1) + " of " + markets.length;
       result.replaceChildren(marketCard(markets[index], data.provider, "", data.origin));
     }
@@ -145,12 +145,12 @@
       find.disabled = true;
       status.textContent = "Looking up open markets…";
       try {
-        const reply = await chrome.runtime.sendMessage({type: "post-search", query: terms});
+        const reply = await chrome.runtime.sendMessage({type: "post-search", topics});
         if (!isCurrent()) return;
         if (!reply?.data || reply.error) throw Error(reply?.error || "Market lookup failed.");
         data = reply.data;
-        markets = data.markets;
-        trending = data.trending;
+        terms = data.query;
+        markets = PredictMarkets.orderForPost(postText, data.markets);
         index = 0;
         find.hidden = true;
         showMarket();

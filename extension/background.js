@@ -1,4 +1,4 @@
-importScripts("market.js");
+importScripts("buzzwords.js", "market.js");
 const menuId = "predict-anywhere-selected-text";
 const { defaultOrigin, companionOrigin, publicFeed, topic, validMarket } = PredictMarkets;
 chrome.runtime.onInstalled.addListener(() => {
@@ -74,17 +74,22 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
   }
   if (fromPost && message.type === "open" && typeof message.terms === "string")
     operation = openPanel(sender.tab.windowId, message.terms.slice(0, 80), true);
-  if (((fromPanel && message.type === "search") || (fromPost && message.type === "post-search")) && typeof message.query === "string") {
+  if (fromPanel && message.type === "search" && typeof message.query === "string") {
     const query = message.query.trim();
-    if ((!query && fromPanel) || query.length > 80) { respond({error: "Enter a topic of up to 80 characters."}); return; }
+    if (!query || query.length > 80) { respond({error: "Enter a topic of up to 80 characters."}); return; }
     operation = fetchMarkets(query);
-    if (fromPost) {
-      operation = operation.then(async data => {
-        if (!query) return {...data, trending: true};
-        if (data.markets.length) return data;
-        return {...await fetchMarkets(""), trending: true};
-      });
-    }
+  }
+  if (fromPost && message.type === "post-search" && Array.isArray(message.topics)) {
+    const queries = message.topics;
+    if (queries.length > 4 || queries.some(q => typeof q !== "string" || !q.trim() || q.length > 80)) return;
+    operation = (async () => {
+      for (const query of queries) {
+        const data = await fetchMarkets(query);
+        const markets = data.markets.filter(market => PredictMarkets.matchesTopic(market.title, query));
+        if (markets.length) return {...data, markets, query};
+      }
+      return {markets:[], query:queries[0] || ""};
+    })();
   }
   if (!operation) return;
   operation.then(data => respond({data}), error => respond({error: error.message || "Market lookup failed."}));
