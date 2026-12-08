@@ -10,6 +10,7 @@
   <link rel="preload" href="/assets/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/arrival.js" as="script">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/fill-guide.css">
   <script type="module" src="/install-dialog.js"></script>
   <script type="module" src="/wallet-ui.js"></script>
 </head>
@@ -82,6 +83,53 @@
       <details><summary>What happens to the posts I read?</summary><p>When you click Find prediction markets, the extension searches a short topic derived on your device and shows the results under the post. The extension does not request browsing history or wallet keys.</p></details>
       <details><summary>Can I use my Jupiter balance?</summary><p>Connect the Solana wallet that holds your USDC or JupUSD. Your public Jupiter profile shows trading activity. Each purchase requires wallet approval.</p></details>
     </div>
+    <section class="fill-guide" id="fill-guide" aria-labelledby="fill-guide-title">
+      <header class="guide-heading">
+        <h3 id="fill-guide-title">Verify a fill on Solana.</h3>
+        <a class="extension-link" href="/demo/?verify=fill#live-markets">Verify the public order <span aria-hidden="true">↗</span></a>
+      </header>
+      <fieldset class="guide-fieldset">
+        <legend class="guide-sr">Explore fill verification</legend>
+        <div class="guide-deck">
+          <input class="guide-choice" type="radio" name="fill-chapter" id="chapter-1" checked>
+          <label for="chapter-1">Overview</label>
+          <figure>
+            <img src="/assets/fill-guide/01-cover.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Verify fill on Solana. Rust to WebAssembly.">
+            <figcaption>A wallet-free check connects one Jupiter order to its execution on Solana.</figcaption>
+          </figure>
+          <input class="guide-choice" type="radio" name="fill-chapter" id="chapter-2">
+          <label for="chapter-2">Order history</label>
+          <figure>
+            <img src="/assets/fill-guide/02-order-history.webp" width="1200" height="800" loading="lazy" decoding="async" alt="The fill came before the close. Create, fill, close.">
+            <figcaption>The last transaction closed this order one second after the partial fill.</figcaption>
+          </figure>
+          <input class="guide-choice" type="radio" name="fill-chapter" id="chapter-3">
+          <label for="chapter-3">Fill signature</label>
+          <figure>
+            <img src="/assets/fill-guide/03-signature-lookup.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Follow the fill signature from Jupiter history to Solana RPC.">
+            <figcaption>Jupiter supplies the latest fill signature. The Worker requests that exact transaction at finalized commitment.</figcaption>
+          </figure>
+          <input class="guide-choice" type="radio" name="fill-chapter" id="chapter-4">
+          <label for="chapter-4">Browser checks</label>
+          <figure>
+            <img src="/assets/fill-guide/04-browser-verifier.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Verify in the browser. Transaction signature, instruction account, OrderFilled event.">
+            <figcaption>Rust checks the signature and confirms that the instruction and its emitted event refer to the same order.</figcaption>
+          </figure>
+          <input class="guide-choice" type="radio" name="fill-chapter" id="chapter-5">
+          <label for="chapter-5">Account mismatch</label>
+          <figure>
+            <img src="/assets/fill-guide/05-account-mismatch.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Right key. Wrong account. Verification rejected.">
+            <figcaption>A matching key elsewhere in the transaction cannot validate a fill for a different order.</figcaption>
+          </figure>
+          <input class="guide-choice" type="radio" name="fill-chapter" id="chapter-6">
+          <label for="chapter-6">Public receipt</label>
+          <figure>
+            <img src="/assets/fill-guide/06-public-receipt.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Jupiter reports 46.47 of 56.27 contracts filled. Solana slot 477505083.">
+            <figcaption>Inspect the transaction behind this partial fill in the public example.</figcaption>
+          </figure>
+        </div>
+      </fieldset>
+    </section>
   </section>
 </main>
 <footer><div class="wrap foot"><a class="wordmark" href="#top"><svg class="radar-mark" aria-hidden="true" width="30" height="30" viewBox="0 0 42 42"><use href="/assets/mark.svg#rings"/><use class="radar-sector" href="/assets/mark.svg#sector"/><use href="/assets/mark.svg#points"/></svg>Predict Anywhere</a><a href="/demo/">Demo</a><button type="button" data-install commandfor="install" command="show-modal" aria-haspopup="dialog">Extension</button></div></footer>
