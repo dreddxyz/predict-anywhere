@@ -39,7 +39,7 @@ for (const item of await readdir(extension, { recursive: true, withFileTypes: tr
   if (!item.isFile()) continue;
   const source = join(item.parentPath, item.name);
   const name = relative(extension, source).split(sep).join("/");
-  if (!/^(?:[\w-]+\.(?:js|html|css)|manifest\.json|icons\/[\w-]+\.png)$/.test(name)) {
+  if (!/^(?:[\w-]+\.(?:js|html|css)|manifest\.json|icons\/[\w-]+\.png|fill-guide\/[\w-]+\.webp)$/.test(name)) {
     throw new Error("Unrecognized extension asset: " + name);
   }
   archive[name] = await readFile(source);

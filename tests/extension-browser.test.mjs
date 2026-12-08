@@ -292,10 +292,26 @@ test("unpacked extension loads, matches a public X fixture once, rejects DMs and
     await panel.goto("chrome-extension://" + extensionId + "/panel.html");
     await panel.locator("#results [data-predict-anywhere]").first().waitFor({state:"attached"});
     assert.equal(await panel.locator("#topic").inputValue(), "local transport");
+    const guide = panel.locator("#fill-guide");
+    const guideImage = guide.locator("img");
+    assert.equal(await guideImage.getAttribute("src"), null);
+    await guide.getByText("How fill verification works").click();
+    const step = guide.getByLabel("Illustrated guide");
+    const options = step.locator("option");
+    assert.equal(await options.count(), 6);
+    for (let index = 0; index < 6; index++) {
+      await step.selectOption({index});
+      assert.equal(await guideImage.evaluate(async img => {
+        await img.decode();
+        return new URL(img.currentSrc).protocol === "chrome-extension:" && img.naturalWidth === 1200 && img.alt.length > 10;
+      }), true);
+    }
+    await guide.getByText("How fill verification works").click();
     await panel.getByText("Companion settings", {exact: true}).click();
     await panel.locator("#origin").selectOption("http://127.0.0.1:4173");
     await panel.getByRole("button", {name: "Save address"}).click();
     await panel.getByText("Companion address saved.", {exact: true}).waitFor();
+    await panel.waitForFunction(() => document.getElementById("guide-example").href === "http://127.0.0.1:4173/demo/?verify=fill#live-markets");
     await browser.addInitScript(()=>{
       const account={address:"11111111111111111111111111111111",chains:["solana:mainnet"],features:["solana:signTransaction"]};
       const wallet={name:"Panel fixture",version:"1.0.0",chains:account.chains,accounts:[account],features:{
