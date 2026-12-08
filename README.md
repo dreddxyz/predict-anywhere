@@ -19,7 +19,7 @@ We're not building another prediction market. We're building the distribution la
 
 For a one-minute tour, choose **Explore live markets**. Inspect the first contract's expiry and rules, then click **YES** or **NO** for the order window. Choose **Try interactive demo** to open the [standalone practice page](https://predict-anywhere.don-rail-a217ad.workers.dev/demo/). [Live market lab](https://predict-anywhere.don-rail-a217ad.workers.dev/demo/#live-markets)
 
-Find the prediction market behind a news story without interrupting your reading. Predict Anywhere extracts a search topic from public X posts on-device, lets you look up a selected headline from another site and carries the contract and your selected side into a first-party order ticket. The web lab makes the review flow accessible to a judge with an empty wallet. [Live demo](https://predict-anywhere.don-rail-a217ad.workers.dev) · [Chrome extension ZIP](https://predict-anywhere.don-rail-a217ad.workers.dev/downloads/predict-anywhere-chrome.zip)
+Find the prediction market behind a news story without interrupting your reading. Predict Anywhere extracts a search topic from public X posts on-device, lets you look up a selected headline from another site and carries the contract and your selected side into a first-party order ticket. The web lab makes the review flow accessible to a judge with an empty wallet. [Live demo](https://predict-anywhere.don-rail-a217ad.workers.dev) · [Chrome extension v1.1 ZIP](https://predict-anywhere.don-rail-a217ad.workers.dev/downloads/predict-anywhere-chrome.zip) · [GitHub download](https://github.com/dreddxyz/predict-anywhere/releases/latest/download/predict-anywhere-chrome.zip)
 
 ## Try it
 
