@@ -3,29 +3,31 @@
 **The internet is your prediction market.**  
 Find matching open contracts while reading a public post.
 
+**[Open Predict Anywhere](https://predict-anywhere.don-rail-a217ad.workers.dev/#intro)**
+
 ## Verify a live Solana fill in 30 seconds
 
-1. **[Open the live demo](https://predict-anywhere.don-rail-a217ad.workers.dev/demo/#live-markets)**. The public example works without a wallet or extension.
+1. From the opening radar, click **Get started**, then **Explore live markets**. This example works without a wallet or extension.
 2. Below the market search, expand **Public Jupiter example · Verify Solana settlement**.
 3. Click **Verify fill on Solana**. When **Partial fill verified** appears, click **View fill transaction in Solana Explorer** to inspect the transaction.
 
 The screenshot shows a live check of a historical Jupiter order. Jupiter reported **46.47 contracts filled**. Solana confirmed the transaction in **slot 477505083** with a **network fee of 11,869 lamports** for the whole transaction.
 
-[![Live verification of the public Jupiter order showing a partial fill, finalized slot and network fee](docs/images/live-fill-verification.png)](https://predict-anywhere.don-rail-a217ad.workers.dev/demo/#live-markets)
+![Live verification of the public Jupiter order showing a partial fill, finalized slot and network fee](docs/images/live-fill-verification.png)
 
-[![Predict Anywhere landing page with the radar and sample market cards](docs/images/landing.png)](https://predict-anywhere.don-rail-a217ad.workers.dev)
+![Predict Anywhere landing page with the radar and sample market cards](docs/images/landing.png)
 
 We're not building another prediction market. We're building the distribution layer for prediction markets across the internet.
 
-For a one-minute tour, choose **Explore live markets**. Inspect the first contract's expiry and rules, then click **YES** or **NO** for the order window. Choose **Try interactive demo** to open the [standalone practice page](https://predict-anywhere.don-rail-a217ad.workers.dev/demo/). [Live market lab](https://predict-anywhere.don-rail-a217ad.workers.dev/demo/#live-markets)
+For a one-minute tour, choose **Explore live markets**. Inspect the first contract's expiry and rules, then click **YES** or **NO** for the order window. Choose **Try interactive demo** to open the practice page.
 
-Find the prediction market behind a news story without interrupting your reading. Predict Anywhere extracts a search topic from public X posts on-device, lets you look up a selected headline from another site and carries the contract and your selected side into a first-party order ticket. The web lab makes the review flow accessible to a judge with an empty wallet. [Live demo](https://predict-anywhere.don-rail-a217ad.workers.dev) · [Chrome extension v1.1 ZIP](https://predict-anywhere.don-rail-a217ad.workers.dev/downloads/predict-anywhere-chrome.zip) · [GitHub download](https://github.com/dreddxyz/predict-anywhere/releases/latest/download/predict-anywhere-chrome.zip)
+Find the prediction market behind a news story without interrupting your reading. Predict Anywhere extracts a search topic from public X posts on-device, lets you look up a selected headline from another site and carries the contract and your selected side into a first-party order ticket. The web lab makes the review flow accessible to a judge with an empty wallet.
 
 ## Try it
 
 1. Open **Try interactive demo**. Select a sample post and run the match. Choose YES or NO, enter a practice USDC amount, review the simulated order and approve or reject it.
 2. Switch to **Live markets**. Search `Fed Decision in December` or `Solana`. Read the independent buy offers and resolution rules. Click a side on the market card, enter at least 5 USDC or JupUSD and click **Preview Jupiter quote** for live contract quantity, estimated trading fees and conditional payout. Connect your Solana wallet for a separate signable order. Each order requires explicit wallet approval.
-3. Download and unzip the extension. In desktop Chrome 116 or later, open `chrome://extensions`, enable **Developer mode**, then **Load unpacked** and select the extracted directory. Reload X and click **Find prediction markets** under a post. The extension ranks open Jupiter contracts locally and shows **YES** and **NO** inline. A **Related topic only** label means that the post and contract can describe different outcomes. **More markets** cycles through the other results under the post. **Open sidebar** shows the topic search in a panel. On other news sites, right-click a selected headline. The contextual menu lets you edit the suggested search before sending it. [Extension guide](docs/EXTENSION.md)
+3. [Download the Chrome extension ZIP](https://github.com/dreddxyz/predict-anywhere/releases/latest/download/predict-anywhere-chrome.zip) and unzip it. In desktop Chrome 116 or later, open `chrome://extensions`, enable **Developer mode**, then **Load unpacked** and select the extracted directory. Reload X and click **Find prediction markets** under a post. The extension ranks open Jupiter contracts locally and shows **YES** and **NO** inline. A **Related topic only** label means that the post and contract can describe different outcomes. **More markets** cycles through the other results under the post. **Open sidebar** shows the topic search in a panel. On other news sites, right-click a selected headline. The contextual menu lets you edit the suggested search before sending it. [Extension guide](docs/EXTENSION.md)
 
 ## Inside the product
 

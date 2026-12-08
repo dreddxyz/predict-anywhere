@@ -6,7 +6,7 @@ A reader sees a Solana price story. Finding the right contract means distinguish
 
 Clicking YES or NO carries that contract and side into a first-party order window. Enter 5 USDC and preview Jupiter’s live contract quantity, maximum price, estimated trading fees and payout if correct. A funded eligible user can separately request a signable Jupiter order, review its terms and approve it with a Solana Wallet Standard wallet. The interface tracks the order address for fills. Jupiter supplies liquidity and execution. Our contribution is the browser distribution, conservative matching, ticket and wallet interaction. The hosted lab also offers an explicitly labeled practice flow.
 
-**What to open first:** search Solana, pick a contract and preview both sides. No wallet is needed for this part. Signing, submission and status handling have automated fixture coverage. The linked finalized mainnet fill is independent venue evidence. We have yet to verify a funded trade originating from this build. [Live market lab](https://predict-anywhere.don-rail-a217ad.workers.dev/demo/#live-markets) · [Judge demonstration](DEMO_SCRIPT.md)
+Open **[Predict Anywhere](https://predict-anywhere.don-rail-a217ad.workers.dev/#intro)**, click **Get started**, then **Explore live markets**. Search Solana, pick a contract and preview both sides. No wallet is needed for this part. Signing, submission and status handling have automated fixture coverage. The linked finalized mainnet fill is independent venue evidence. We have yet to verify a funded trade originating from this build. [Judge demonstration](DEMO_SCRIPT.md)
 
 ## Entry details
 

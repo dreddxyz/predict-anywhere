@@ -8,7 +8,7 @@ Choose **Connect wallet** beside the panel logo or in the site header. The panel
 
 ## Connect a companion
 
-The installed extension uses [the Predict Anywhere Cloudflare companion](https://predict-anywhere.don-rail-a217ad.workers.dev) by default. For local development, start `node scripts/serve.mjs`, open the extension from the toolbar, expand **Companion settings**, choose **Local development server** and select **Save address**. The local companion listens at `http://127.0.0.1:4173`.
+The installed extension uses the hosted Predict Anywhere companion by default. For local development, start `node scripts/serve.mjs`, open the extension from the toolbar, expand **Companion settings**, choose **Local development server** and select **Save address**. The local companion listens at `http://127.0.0.1:4173`.
 
 ## Try a search
 
