@@ -1,8 +1,9 @@
 # Release verification
 
-Run these commands from the product directory with Node 22.18+ and pnpm. Set `CHROME_BIN` to desktop Chrome and `PREDICT_CHROME_FOR_TESTING` to Chrome for Testing. Inspect the test summary for skipped browser cases.
+Run these commands from the product directory with Node 22.18+, pnpm and rustup (native or WSL). Set `CHROME_BIN` to desktop Chrome and `PREDICT_CHROME_FOR_TESTING` to Chrome for Testing. Inspect the test summary for skipped browser cases.
 
 ```sh
+cargo test --locked
 pnpm install --frozen-lockfile
 pnpm build
 pnpm check
@@ -10,6 +11,7 @@ pnpm lint
 pnpm typecheck
 pnpm test
 pnpm test:e2e
+pnpm verify:fill:live
 node scripts/measure-matches.mjs
 node scripts/verify-mainnet.mjs
 node scripts/release-audit.mjs

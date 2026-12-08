@@ -49,9 +49,11 @@ flowchart LR
 
 Jupiter provides event discovery and Solana order infrastructure. The site and extension show an observed offer for each outcome and its retrieval time. The browser requests a quote directly from Jupiter, checks its market, owner, side and transaction, then asks the selected wallet to sign. Jupiter receives the signed order and reports its fill status. Predict Anywhere has no signing endpoint. The practice wallet uses integer millionths of USDC in the browser and resets on reload. It has no connection to a Solana account. The resolution rules in practice mode are illustrative. [Provider verification](docs/INTEGRATION_RESEARCH.md)
 
+Open **Live markets → Public Jupiter example → Verify fill on Solana** for a wallet-free check of one historical fill. The same button in an order receipt verifies the receipt’s own order. [Verification rules and evidence](docs/FILL_VERIFIER.md)
+
 ## Run locally
 
-Requires Node.js 22.18+ and pnpm. Run these commands from this directory.
+Requires Node.js 22.18+, pnpm and rustup. The build compiles the pinned Rust verifier for WebAssembly. On Windows, install rustup natively or in the default WSL distribution. Run these commands from this directory.
 
 ```sh
 pnpm install --frozen-lockfile
