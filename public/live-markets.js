@@ -56,6 +56,7 @@ function showLiveMarket(market, provider) {
   return card;
 }
 let activeSearch;
+let hasSearchResult = false;
 get(".pa-search").addEventListener("submit", async event => {
   event.preventDefault();
   activeSearch?.abort();
@@ -85,13 +86,16 @@ get(".pa-search").addEventListener("submit", async event => {
     status.textContent = markets.length ? "Indicative market data. Choose YES or NO to review a live order." : "No matching markets found. Try a broader topic.";
     const cards = markets.slice(0,20).map(item=>showLiveMarket(item,typeof data.provider === "string" ? data.provider : ""));
     results.replaceChildren(...cards);
+    hasSearchResult = true;
   } catch (error) {
     if (activeSearch !== controller) return;
+    hasSearchResult = false;
     results.replaceChildren();
     status.textContent = error.name === "AbortError" ? "The request timed out. Try searching again." : error instanceof SyntaxError || error instanceof TypeError ? "The market service could not be reached. Try again shortly." : error.message;
   } finally {
     clearTimeout(timeout);
     if (activeSearch === controller) {
+      activeSearch = undefined;
       results.inert = false;
       results.removeAttribute("aria-busy");
     }
@@ -105,7 +109,7 @@ function selectMode() {
     if (link.getAttribute("href") === (live ? "#live-markets" : "#simulation")) link.setAttribute("aria-current","page");
     else link.removeAttribute("aria-current");
   }
-  if (live && !activeSearch) get(".pa-search").requestSubmit();
+  if (live && !activeSearch && !hasSearchResult) get(".pa-search").requestSubmit();
 }
 document.querySelector(".skip")?.addEventListener("click",event => {
   event.preventDefault();
