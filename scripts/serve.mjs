@@ -17,7 +17,7 @@ const assets = {
     const file = resolve(dist, "." + (pathname.endsWith("/") ? pathname + "index.html" : pathname));
     if (!file.startsWith(resolve(dist) + sep) || pathname.includes("\\") || pathname === "/_headers") return new Response(null, {status:404});
     try {
-      return new Response(await readFile(file), {headers:{...assetHeaders,"content-type": types[extname(file)] ?? "application/octet-stream", "x-content-type-options":"nosniff"}});
+      return new Response(await readFile(file), {headers:{...assetHeaders,"content-type": types[extname(file)] ?? "application/octet-stream"}});
     } catch { return new Response("File not found", {status:404}); }
   }
 };
