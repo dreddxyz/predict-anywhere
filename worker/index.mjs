@@ -120,8 +120,10 @@ export function createWorker(fetchImpl = fetch, now = Date.now) {
   // These small per-isolate caches reduce anonymous API traffic. Jupiter's own
   // limits still apply across isolates and to requests sharing an egress IP.
   const fillLookup = fillTransactions(fetchImpl, now);
+  // Only completed data can outlive a workerd request. An in-flight promise
+  // can become permanently unresolvable when its originating client leaves.
   const cache = new Map();
-  const pending = new Map();
+  let searchSequence = 0;
   let fetchTimes = [];
   return {
     async fetch(request, env = {}) {
@@ -137,22 +139,16 @@ export function createWorker(fetchImpl = fetch, now = Date.now) {
       const current = now();
       let data = cache.get(query);
       if (!data || current - data.fetched >= CACHE_MS) {
-        let task = pending.get(query);
-        if (!task) {
-          fetchTimes = fetchTimes.filter(t => current - t < WINDOW_MS);
-          if (fetchTimes.length >= 24) return json({ error: 'Too many market searches. Try again shortly.' }, 429, { 'retry-after': '60' });
-          fetchTimes.push(current);
-          task = loadMarkets(query, env.JUPITER_API_KEY, fetchImpl, now).then(result => {
-            if (result.markets) {
-              cache.delete(query);
-              if (cache.size >= 24) cache.delete(cache.keys().next().value);
-              cache.set(query, result);
-            }
-            return result;
-          }).finally(() => pending.delete(query));
-          pending.set(query, task);
+        fetchTimes = fetchTimes.filter(t => current - t < WINDOW_MS);
+        if (fetchTimes.length >= 24) return json({ error: 'Too many market searches. Try again shortly.' }, 429, { 'retry-after': '60' });
+        fetchTimes.push(current);
+        const sequence = ++searchSequence;
+        data = await loadMarkets(query, env.JUPITER_API_KEY, fetchImpl, now);
+        if (data.markets && sequence > (cache.get(query)?.sequence ?? 0)) {
+          cache.delete(query);
+          if (cache.size >= 24) cache.delete(cache.keys().next().value);
+          cache.set(query, { ...data, sequence });
         }
-        data = await task;
       }
       if (data.error) return json({ error: data.error }, data.status, data.retry ? { 'retry-after': String(data.retry) } : {});
       const at = now();

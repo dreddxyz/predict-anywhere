@@ -69,7 +69,35 @@ test('calls the fixed search endpoint and passes an optional server-side key', a
   assert.equal(JSON.stringify(body).includes('fixture'), false);
 });
 
-test('coalesces requests, expires cached data and rechecks closing times', async () => {
+test('a new search recovers when the previous request owner has disconnected', async () => {
+  let calls = 0;
+  let finishFirst;
+  const worker = createWorker(async () => {
+    if (++calls === 1) return new Promise(resolve => { finishFirst = resolve; });
+    return answer();
+  }, () => now);
+  const first = worker.fetch(req('/api/markets?q=test'));
+  // workerd may abandon the owner's I/O without ever settling its promise.
+  // Let that old operation finish only after the new caller receives its own answer.
+  let timer;
+  try {
+    const second = await Promise.race([
+      worker.fetch(req('/api/markets?q=test')),
+      new Promise((_,reject) => { timer = setTimeout(() => reject(new Error('New search still depends on disconnected caller')), 500); })
+    ]);
+    assert.equal((await second.json()).markets[0].id, market.marketId);
+    assert.equal(calls, 2);
+  } finally {
+    clearTimeout(timer);
+    finishFirst(answer([]));
+    await first;
+  }
+  const cached = await worker.fetch(req('/api/markets?q=test'));
+  assert.equal((await cached.json()).markets[0].id, market.marketId);
+  assert.equal(calls, 2);
+});
+
+test('reuses completed searches, expires cached data and rechecks closing times', async () => {
   let time = now;
   let calls = 0;
   const worker = createWorker(async url => {
@@ -78,7 +106,8 @@ test('coalesces requests, expires cached data and rechecks closing times', async
     const nearClose = { ...market, closeTime: now / 1000 + 1 };
     return answer([{ ...event, markets: [nearClose] }]);
   }, () => time);
-  await Promise.all([worker.fetch(req()), worker.fetch(req())]);
+  await worker.fetch(req());
+  await worker.fetch(req());
   assert.equal(calls, 1);
   time += 2_000;
   assert.deepEqual((await (await worker.fetch(req())).json()).markets, []);
