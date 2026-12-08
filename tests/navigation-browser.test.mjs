@@ -57,3 +57,33 @@ test("navigation and order geometry stay stable while scripts and data arrive", 
     await new Promise(resolve=>server.close(resolve));
   }
 });
+
+test("returning to Live retries a failed search and keeps a successful result", {skip:!chrome,timeout:15000}, async()=>{
+  const server = await startServer(0);
+  const browser = await chromium.launch({executablePath:chrome});
+  try {
+    const page = await browser.newPage({reducedMotion:"reduce"});
+    let requests = 0;
+    await page.route("**/api/markets*",route=>{
+      requests++;
+      return requests === 1 ? route.fulfill({status:503,json:{error:"unavailable"}}) :
+        route.fulfill({json:{markets:[{id:"POLY-123",title:"Recovered market",sourceUrl:"https://jup.ag/prediction/POLY-1",yesCents:45,noCents:55}]}});
+    });
+    const origin = "http://127.0.0.1:" + server.address().port;
+    await page.goto(origin+"/demo/#live-markets");
+    await page.locator(".pa-live-status").filter({hasText:"unavailable"}).waitFor();
+    const simulation = page.getByRole("link",{name:"Simulation",exact:true});
+    const live = page.getByRole("link",{name:"Live markets",exact:true});
+    await simulation.click();
+    await live.click();
+    await page.locator(".pa-results article").filter({hasText:"Recovered market"}).waitFor({timeout:2500});
+    await simulation.click();
+    await live.click();
+    await page.locator(".lab-modes a[aria-current=page]").filter({hasText:"Live markets"}).waitFor();
+    await page.locator(".pa-results:not([aria-busy])").waitFor();
+    assert.equal(requests,2);
+  } finally {
+    await browser.close();
+    await new Promise(resolve=>server.close(resolve));
+  }
+});
