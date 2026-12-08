@@ -13,3 +13,21 @@ The verifier resolves compiled indices against static keys followed by writable 
 ## Trust boundary
 
 The browser reads Jupiter history directly. The same-origin Worker reads a single transaction from `https://api.mainnet-beta.solana.com` using a finalized `getTransaction` request with JSON encoding and `maxSupportedTransactionVersion: 0` to the configured Solana mainnet RPC. This checks consistency between those two sources. RPC finality and transaction metadata are trusted provider statements. The verifier does not operate a validator, check consensus proofs, submit transactions, or establish that a specific wallet owns the example. Recorded evidence retains its capture timestamp. No connection to a wallet is needed.
+
+
+## Browser and build evidence · 2026-12-08
+
+A clean Windows checkout with Node 24, pnpm 11 and Rust 1.100.1 in Ubuntu WSL passed frozen installation, release build, syntax check, lint, typecheck, all 10 native tests and all 35 Node/browser tests (zero skipped). The live end-to-end run checked market search, YES and NO price-only quotes, practice orders and four viewport widths. Chrome for Testing exercised the unpacked extension. The release WASM was 134,928 bytes (SHA-256 `0c4534bff08659165c7b7f4de842998bc471abd12e355096b68e83ab9eb02551`); Chrome requested it only after the click. CSP permits same-origin scripts and WASM compilation. String JavaScript evaluation remains blocked.
+
+The original fixed-order CLI returned partial fill, slot 477505083 and 11869 lamports. The browser then independently fetched Jupiter history and the finalized transaction through the Node-hosted Worker route. It verified history event 2, **46.47 contracts, partially filled** (Jupiter), **slot 477505083 and 11869 lamports for the entire transaction** (RPC). The Explorer link used the fill signature in the recorded source above. Ordinary receipts were exercised with a separate synthetic order address. No funded order was placed.
+
+The public RPC returned HTTP 403 to a direct browser request and also to the local Wrangler runtime. In Wrangler, the shipped CSP and real WASM loaded, the live failure remained visible and clicking **Replay recorded example** verified the dated fixture. Public RPC access depends on the requesting host. An operator can set the optional server-side `SOLANA_READ_RPC_URL` to an authorized HTTPS archival RPC. An ordinary receipt always uses its own stored order for live verification; choosing replay opens the explicitly labeled public example. Replay never starts automatically.
+
+## Thirty-second walkthrough
+
+1. Run `pnpm dev` after the build and open `/demo/#live-markets`.
+2. Expand **Public Jupiter example · Verify Solana settlement**, then click **Verify fill on Solana**.
+3. Read the Jupiter fill status and the finalized Solana slot and fee. Open **View fill transaction in Solana Explorer** to inspect this exact fill.
+4. If the provider is unavailable, choose **Retry** for live data or **Replay recorded example** for the capture dated December 8, 2026.
+
+For repeatable checks run `cargo test --locked` and the commands in [Release verification](TESTING.md). Use `pnpm verify:fill:live` for the real browser flow, or set `CHECK_ORIGIN` to test an existing server. After building, `node scripts/verify-mainnet.mjs [order-address]` uses the same WASM for a separate CLI check.
