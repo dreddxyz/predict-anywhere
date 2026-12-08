@@ -3,11 +3,21 @@
 **The internet is your prediction market.**  
 Find matching open contracts while reading a public post.
 
+## Verify a live Solana fill in 30 seconds
+
+1. **[Open the live demo](https://predict-anywhere.don-rail-a217ad.workers.dev/demo/#live-markets)**. The public example works without a wallet or extension.
+2. Below the market search, expand **Public Jupiter example · Verify Solana settlement**.
+3. Click **Verify fill on Solana**. When **Partial fill verified** appears, click **View fill transaction in Solana Explorer** to inspect the transaction.
+
+The screenshot shows a live check of a historical Jupiter order. Jupiter reported **46.47 contracts filled**. Solana confirmed the transaction in **slot 477505083** with a **network fee of 11,869 lamports** for the whole transaction.
+
+[![Live verification of the public Jupiter order showing a partial fill, finalized slot and network fee](docs/images/live-fill-verification.png)](https://predict-anywhere.don-rail-a217ad.workers.dev/demo/#live-markets)
+
 [![Predict Anywhere landing page with the radar and sample market cards](docs/images/landing.png)](https://predict-anywhere.don-rail-a217ad.workers.dev)
 
 We're not building another prediction market. We're building the distribution layer for prediction markets across the internet.
 
-For a one-minute tour, choose **Explore live markets**. Inspect the first contract's expiry and rules, then click **YES** or **NO** for the order window. The settlement disclosure links to a recorded public mainnet fill. Choose **Try interactive demo** to open the [standalone practice page](https://predict-anywhere.don-rail-a217ad.workers.dev/demo/). [Live market lab](https://predict-anywhere.don-rail-a217ad.workers.dev/demo/#live-markets)
+For a one-minute tour, choose **Explore live markets**. Inspect the first contract's expiry and rules, then click **YES** or **NO** for the order window. Choose **Try interactive demo** to open the [standalone practice page](https://predict-anywhere.don-rail-a217ad.workers.dev/demo/). [Live market lab](https://predict-anywhere.don-rail-a217ad.workers.dev/demo/#live-markets)
 
 Find the prediction market behind a news story without interrupting your reading. Predict Anywhere extracts a search topic from public X posts on-device, lets you look up a selected headline from another site and carries the contract and your selected side into a first-party order ticket. The web lab makes the review flow accessible to a judge with an empty wallet. [Live demo](https://predict-anywhere.don-rail-a217ad.workers.dev) · [Chrome extension ZIP](https://predict-anywhere.don-rail-a217ad.workers.dev/downloads/predict-anywhere-chrome.zip)
 
@@ -19,7 +29,7 @@ Find the prediction market behind a news story without interrupting your reading
 
 ## Inside the product
 
-**Under a post on X** · The installed extension shows live Jupiter results under an illustrative post. Click a side to open its ticket, or choose **More markets** to see the next result.
+**Under a post on X** · The installed extension shows live Jupiter results under an illustrative post. Click **YES** or **NO** to open the order ticket in a popup. Once the ticket has a receipt, click **Verify fill on Solana** there to check that order. **More markets** shows the next result under the post.
 
 ![Predict Anywhere extension showing YES and NO offers under a sample post](docs/images/extension.png)
 
@@ -49,7 +59,7 @@ flowchart LR
 
 Jupiter provides event discovery and Solana order infrastructure. The site and extension show an observed offer for each outcome and its retrieval time. The browser requests a quote directly from Jupiter, checks its market, owner, side and transaction, then asks the selected wallet to sign. Jupiter receives the signed order and reports its fill status. Predict Anywhere has no signing endpoint. The practice wallet uses integer millionths of USDC in the browser and resets on reload. It has no connection to a Solana account. The resolution rules in practice mode are illustrative. [Provider verification](docs/INTEGRATION_RESEARCH.md)
 
-Open **Live markets → Public Jupiter example → Verify fill on Solana** for a wallet-free check of one historical fill. The same button in an order receipt verifies the receipt’s own order. [Verification rules and evidence](docs/FILL_VERIFIER.md)
+[Verification rules and evidence](docs/FILL_VERIFIER.md)
 
 ## Run locally
 
