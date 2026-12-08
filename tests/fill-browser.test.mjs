@@ -62,6 +62,17 @@ test("production WASM verifies public history and restored receipts, with explic
     assert.match(await panel.innerText(),/11869 lamports/);
     assert.equal(await panel.locator("a").getAttribute("href"),"https://explorer.solana.com/tx/"+fixture.history.history[1].signature);
 
+    await page.route("**/*.wasm",r=>r.fulfill({status:503,body:""}));
+    await panel.getByRole("button",{name:"Verify fill on Solana"}).click();
+    await panel.getByRole("button",{name:"Retry"}).waitFor();
+    assert.match(await panel.innerText(),/Verifier download failed/);
+    await page.getByRole("link",{name:"Simulation",exact:true}).click();
+    assert.ok(await page.locator("#pa-post-picker").isVisible());
+    await page.getByRole("link",{name:"Live markets",exact:true}).click();
+    await page.unroute("**/*.wasm");
+    await panel.getByRole("button",{name:"Retry"}).click();
+    await panel.getByText("Partial fill verified").waitFor();
+
     // Closing the disclosure cancels its fetch. A disabled second click cannot issue another.
     let heldCalls=0, pending;
     const heldURL="**/orders/status/*";

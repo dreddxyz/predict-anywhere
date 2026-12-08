@@ -127,7 +127,7 @@ export function createWorker(fetchImpl = fetch, now = Date.now) {
     async fetch(request, env = {}) {
       const url = new URL(request.url);
       if (!url.pathname.startsWith('/api/')) return env.ASSETS ? env.ASSETS.fetch(request) : new Response(null, { status: 404 });
-      if (url.pathname.startsWith('/api/fill-transaction/')) return fillLookup(request);
+      if (url.pathname.startsWith('/api/fill-transaction/')) return fillLookup(request,env.SOLANA_READ_RPC_URL);
       if (url.pathname !== '/api/markets') return json({ error: 'Unknown API route.' }, 404);
       if (request.method !== 'GET') return json({ error: 'Use GET.' }, 405, { allow: 'GET' });
       const raw = url.searchParams.get('q') ?? '';

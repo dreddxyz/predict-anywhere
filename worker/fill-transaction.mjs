@@ -5,7 +5,7 @@ const prefix="/api/fill-transaction/";
 // commitment are fixed. Preserve the upstream JSON bytes including u64 values.
 export function fillTransactions(fetchImpl, now) {
   let recent=[];
-  return async function lookup(request) {
+  return async function lookup(request, configuredEndpoint) {
     const url=new URL(request.url);
     const signature=url.pathname.slice(prefix.length);
     if(request.method!=="GET") return new Response(null,{status:405,headers:{allow:"GET"}});
@@ -16,9 +16,12 @@ export function fillTransactions(fetchImpl, now) {
     recent.push(time);
     const signal=AbortSignal.any([request.signal,AbortSignal.timeout(8000)]);
     try {
-      const rpc=await fetchImpl(endpoint,{method:"POST",headers:{"content-type":"application/json"},redirect:"error",signal,
+      // Optional owner-configured archive provider. The client cannot choose a destination.
+      const source=new URL(configuredEndpoint || endpoint);
+      if (source.protocol!=="https:") return new Response(null,{status:503});
+      const rpc=await fetchImpl(source.href,{method:"POST",headers:{"content-type":"application/json"},redirect:"manual",signal,
         body:JSON.stringify({jsonrpc:"2.0",id:1,method:"getTransaction",params:[signature,{encoding:"json",commitment:"finalized",maxSupportedTransactionVersion:0}]})});
-      if(!rpc.ok) return new Response(null,{status:rpc.status});
+      if(!rpc.ok) return new Response(null,{status:rpc.status>=400 ? rpc.status : 502});
       return new Response(rpc.body,{headers:{"content-type":"application/json","cache-control":"no-store","x-content-type-options":"nosniff"}});
     } catch {return new Response(null,{status:signal.aborted ? 504 : 502});}
   };

@@ -27,7 +27,7 @@ export function startServer(port = 4173) {
       const url = new URL(req.url, "http://127.0.0.1");
       const client=new AbortController();
       res.once("close",()=>{if (!res.writableEnded) client.abort();});
-      const response = await worker.fetch(new Request(url, {method:req.method,signal:client.signal}), {ASSETS:assets, JUPITER_API_KEY:process.env.JUPITER_API_KEY});
+      const response = await worker.fetch(new Request(url, {method:req.method,signal:client.signal}), {ASSETS:assets, JUPITER_API_KEY:process.env.JUPITER_API_KEY,SOLANA_READ_RPC_URL:process.env.SOLANA_READ_RPC_URL});
       res.writeHead(response.status, Object.fromEntries(response.headers));
       res.end(req.method === "HEAD" ? undefined : Buffer.from(await response.arrayBuffer()));
     } catch { res.writeHead(400).end("Invalid request"); }
