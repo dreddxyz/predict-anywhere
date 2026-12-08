@@ -1,3 +1,5 @@
+import {fillTransactions} from "./fill-transaction.mjs";
+
 const JUPITER = 'https://api.jup.ag/prediction/v1/';
 const MARKET_LIMIT = 40;
 const CACHE_MS = 15_000;
@@ -117,6 +119,7 @@ async function loadMarkets(query, apiKey, fetchImpl, now) {
 export function createWorker(fetchImpl = fetch, now = Date.now) {
   // These small per-isolate caches reduce anonymous API traffic. Jupiter's own
   // limits still apply across isolates and to requests sharing an egress IP.
+  const fillLookup = fillTransactions(fetchImpl, now);
   const cache = new Map();
   const pending = new Map();
   let fetchTimes = [];
@@ -124,6 +127,7 @@ export function createWorker(fetchImpl = fetch, now = Date.now) {
     async fetch(request, env = {}) {
       const url = new URL(request.url);
       if (!url.pathname.startsWith('/api/')) return env.ASSETS ? env.ASSETS.fetch(request) : new Response(null, { status: 404 });
+      if (url.pathname.startsWith('/api/fill-transaction/')) return fillLookup(request,env.SOLANA_READ_RPC_URL);
       if (url.pathname !== '/api/markets') return json({ error: 'Unknown API route.' }, 404);
       if (request.method !== 'GET') return json({ error: 'Use GET.' }, 405, { allow: 'GET' });
       const raw = url.searchParams.get('q') ?? '';

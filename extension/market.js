@@ -106,12 +106,12 @@
     const required = tokens(query);
     return required.length > 0 && required.every(word => words.has(word));
   }
-  function orderForPost(post, markets) {
-    const exact = new Set(rank(post, markets).map(row => row.market.id));
+  function orderForPost(post, markets, ranked = rank(post, markets)) {
+    const scores = new Map(ranked.map(row => [row.market.id, row.score]));
     const context = new Set(tokens(post));
     const score = market => tokens(market.title).filter(word => context.has(word)).length;
-    return markets.map(market => ({market, exact:exact.has(market.id), overlap:score(market)}))
-      .sort((a,b) => Number(b.exact) - Number(a.exact) || b.overlap - a.overlap)
+    return markets.map(market => ({market, score:scores.get(market.id) ?? 0, overlap:score(market)}))
+      .sort((a,b) => b.score - a.score || b.overlap - a.overlap)
       .map(row => row.market);
   }
   function constraints(input) {

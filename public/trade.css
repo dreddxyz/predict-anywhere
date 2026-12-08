@@ -64,3 +64,8 @@ html:has(#trade-page) {scrollbar-gutter:auto}
 @media (prefers-reduced-motion:no-preference) {
   #trade-page section:not([hidden]) {animation:surface-in 180ms ease-out backwards}
 }
+.fill-panel { margin-block: .8rem; overflow-wrap: anywhere; }
+.fill-panel button { margin: .25rem .5rem .25rem 0; padding: .55rem .85rem; border: 1px solid #625174; border-radius: .6rem; color: #e2d4ff; background: #231d30; cursor: pointer; font: inherit; }
+.fill-panel button:disabled { opacity: .65; }
+.fill-panel [role=status] p { margin-block: .4rem; }
+.fill-panel strong { color: #b7efce; }

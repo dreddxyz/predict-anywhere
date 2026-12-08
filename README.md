@@ -15,7 +15,7 @@ Find the prediction market behind a news story without interrupting your reading
 
 1. Open **Try interactive demo**. Select a sample post and run the match. Choose YES or NO, enter a practice USDC amount, review the simulated order and approve or reject it.
 2. Switch to **Live markets**. Search `Fed Decision in December` or `Solana`. Read the independent buy offers and resolution rules. Click a side on the market card, enter at least 5 USDC or JupUSD and click **Preview Jupiter quote** for live contract quantity, estimated trading fees and conditional payout. Connect your Solana wallet for a separate signable order. Each order requires explicit wallet approval.
-3. Download and unzip the extension. In desktop Chrome 116 or later, open `chrome://extensions`, enable **Developer mode**, then **Load unpacked** and select the extracted directory. Reload X and click **Find prediction markets** under a post. The first Jupiter result shows **YES** and **NO** inline. **More markets** cycles through the other results under the post. **Open sidebar** shows the topic search in a panel. On other news sites, right-click a selected headline. The contextual menu lets you edit the suggested search before sending it. [Extension guide](docs/EXTENSION.md)
+3. Download and unzip the extension. In desktop Chrome 116 or later, open `chrome://extensions`, enable **Developer mode**, then **Load unpacked** and select the extracted directory. Reload X and click **Find prediction markets** under a post. The extension ranks open Jupiter contracts locally and shows **YES** and **NO** inline. A **Related topic only** label means that the post and contract can describe different outcomes. **More markets** cycles through the other results under the post. **Open sidebar** shows the topic search in a panel. On other news sites, right-click a selected headline. The contextual menu lets you edit the suggested search before sending it. [Extension guide](docs/EXTENSION.md)
 
 ## Inside the product
 
@@ -49,9 +49,11 @@ flowchart LR
 
 Jupiter provides event discovery and Solana order infrastructure. The site and extension show an observed offer for each outcome and its retrieval time. The browser requests a quote directly from Jupiter, checks its market, owner, side and transaction, then asks the selected wallet to sign. Jupiter receives the signed order and reports its fill status. Predict Anywhere has no signing endpoint. The practice wallet uses integer millionths of USDC in the browser and resets on reload. It has no connection to a Solana account. The resolution rules in practice mode are illustrative. [Provider verification](docs/INTEGRATION_RESEARCH.md)
 
+Open **Live markets → Public Jupiter example → Verify fill on Solana** for a wallet-free check of one historical fill. The same button in an order receipt verifies the receipt’s own order. [Verification rules and evidence](docs/FILL_VERIFIER.md)
+
 ## Run locally
 
-Requires Node.js 22.18+ and pnpm. Run these commands from this directory.
+Requires Node.js 22.18+, pnpm and rustup. The build compiles the pinned Rust verifier for WebAssembly. On Windows, install rustup natively or in the default WSL distribution. Run these commands from this directory.
 
 ```sh
 pnpm install --frozen-lockfile

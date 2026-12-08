@@ -107,6 +107,7 @@
     const result = element("div");
     let markets = [];
     let index = 0;
+    let bestMatchId;
     let data;
     find.type = more.type = panel.type = "button";
     more.hidden = panel.hidden = true;
@@ -133,7 +134,10 @@
       }
       const label = "Results for “" + terms + "”";
       status.textContent = label + " · " + (index + 1) + " of " + markets.length;
-      result.replaceChildren(marketCard(markets[index], data.provider, "", data.origin));
+      const explanation = markets[index].id === bestMatchId
+        ? "Post terms overlap with this contract. Check its resolution rules."
+        : "Related topic only. This contract may describe a different outcome.";
+      result.replaceChildren(marketCard(markets[index], data.provider, explanation, data.origin));
     }
     more.onclick = event => {
       if (!event.isTrusted || !isCurrent() || !markets.length) return;
@@ -150,7 +154,9 @@
         if (!reply?.data || reply.error) throw Error(reply?.error || "Market lookup failed.");
         data = reply.data;
         terms = data.query;
-        markets = PredictMarkets.orderForPost(postText, data.markets);
+        const ranked = PredictMarkets.rank(postText, data.markets);
+        bestMatchId = ranked[0]?.market.id;
+        markets = PredictMarkets.orderForPost(postText, data.markets, ranked);
         index = 0;
         find.hidden = true;
         showMarket();

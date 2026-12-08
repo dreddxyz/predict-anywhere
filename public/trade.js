@@ -2,6 +2,7 @@ import {registry,chain,availableWallets,currentWallet,connectWallet,forgetWallet
 import {mints, publicKey, microAmount, units, validateBuild, validatePreview} from "./trade-core.mjs";
 
 import {ticketMarkup} from "./ticket-view.js";
+import {mountFillPanel} from "./fill-panel.js";
 import {drawHistory} from "./price-history.js";
 
 let sdkLoading;
@@ -211,6 +212,13 @@ export function mountTicket(root, params) {
     void drawHistory(m.clobTokenIds?.[0], el("history"), el("history-note"), lifecycle.signal);
     status("Review the contract rules and choose your funding asset.");
   }
+  let fillOrder, disposeFill;
+  function setFillOrder(order) {
+    if (fillOrder === order) return;
+    disposeFill?.();
+    fillOrder=order;
+    disposeFill=order ? mountFillPanel(el("receipt-fill"),order) : undefined;
+  }
   function restoreReceipt() {
     let saved;
     try {
@@ -222,12 +230,14 @@ export function mountTicket(root, params) {
       status("A previous submission is recorded. Check its status before placing another order.");
     } else {
       tracking = false;
+      setFillOrder(null);
       el("receipt").hidden = el("another").hidden = true;
       el("fields").disabled = !!quote || busy || !market;
     }
   }
   function showReceipt(order, signature, owner) {
     tracking = true;
+    setFillOrder(order);
     el("fields").disabled = true;
     el("receipt").hidden = false;
     el("explorer").hidden = !signature;
@@ -325,6 +335,7 @@ export function mountTicket(root, params) {
       if (account) localStorage.removeItem(receiptKey(account.address));
       sessionStorage.removeItem(legacyReceiptKey);
     } catch { /* Continue with the in-memory ticket. */ }
+    setFillOrder(null);
     tracking = false; el("receipt").hidden = el("another").hidden = true;
     resetQuote(); status("Choose the terms for a new order.");
   };
@@ -344,6 +355,7 @@ export function mountTicket(root, params) {
   return {
     canClose: () => !busy,
     dispose() {
+      disposeFill?.();
       lifecycle.abort();
       clearTimeout(expiryTimer);
       stopWallet();

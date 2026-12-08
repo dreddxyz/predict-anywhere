@@ -12,6 +12,7 @@
     "test": "node --test tests/*.test.mjs",
     "test:e2e": "node scripts/browser-check.mjs",
     "check": "node scripts/check.mjs",
+    "verify:fill:live": "node scripts/check-live-fill.mjs",
     "lint": "eslint public extension worker scripts tests eslint.config.mjs --max-warnings=0",
     "typecheck": "tsc --project jsconfig.json && tsc --project jsconfig.app.json",
     "deploy": "node scripts/build.mjs && wrangler deploy"
