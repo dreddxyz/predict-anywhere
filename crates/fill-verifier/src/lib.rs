@@ -25,6 +25,7 @@ pub enum Outcome {
         fee: String,
         instruction: &'static str,
         event_index: usize,
+        filled_contracts: Option<String>,
         order: String,
     },
     Mismatch(&'static str),
@@ -246,7 +247,23 @@ fn check(order: &str, history: &Value, rpc: Option<&Value>) -> Result<Outcome, O
     let fee = meta["fee"]
         .as_u64()
         .ok_or(Outcome::Invalid("Invalid RPC network fee."))?;
+    let filled_contracts = event["fillInfo"]
+        .get("filledContractsMicro")
+        .filter(|v| !v.is_null())
+        .map(|value| {
+            let micros = value
+                .as_str()
+                .and_then(|s| s.parse::<u64>().ok())
+                .ok_or(Outcome::Invalid("Invalid Jupiter filled contract count."))?;
+            let amount = format!("{}.{:06}", micros / 1_000_000, micros % 1_000_000);
+            Ok(amount
+                .trim_end_matches('0')
+                .trim_end_matches('.')
+                .to_owned())
+        })
+        .transpose()?;
     Ok(Outcome::Verified {
+        filled_contracts,
         signature: signature.into(),
         status: status.into(),
         slot: slot.to_string(),

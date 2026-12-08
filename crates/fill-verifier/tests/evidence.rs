@@ -28,6 +28,7 @@ fn historical_partial_fill_uses_execution_signature() {
             fee: "11869".into(),
             instruction: "FillBuyOrder2",
             event_index: 1,
+            filled_contracts: Some("46.47".into()),
             order: f["order"].as_str().unwrap().into()
         }
     );
@@ -124,4 +125,40 @@ fn rejects_invalid_numbers_and_preserves_large_lamport_values() {
     let mut f = fixture();
     f["rpc"]["result"]["meta"]["fee"] = json!(u64::MAX);
     assert!(matches!(result(&f),Outcome::Verified{fee,..} if fee==u64::MAX.to_string()));
+}
+
+#[test]
+fn rejects_another_emitted_order_and_skips_missing_rpc_evidence() {
+    use base64::{engine::general_purpose::STANDARD, Engine};
+    let mut f = fixture();
+    let logs = f["rpc"]["result"]["meta"]["logMessages"]
+        .as_array_mut()
+        .unwrap();
+    let event = logs
+        .iter_mut()
+        .find(|line| line.as_str().unwrap().starts_with("Program data: eHxt"))
+        .unwrap();
+    let mut bytes = STANDARD
+        .decode(
+            event
+                .as_str()
+                .unwrap()
+                .strip_prefix("Program data: ")
+                .unwrap(),
+        )
+        .unwrap();
+    bytes[8..40].fill(42);
+    *event = json!(format!("Program data: {}", STANDARD.encode(bytes)));
+    assert!(matches!(result(&f), Outcome::Mismatch(_)));
+    f["rpc"]["result"] = Value::Null;
+    assert!(matches!(result(&f), Outcome::Unavailable(_)));
+}
+
+#[test]
+fn oversized_and_negative_jupiter_contract_counts_are_invalid() {
+    for number in ["18446744073709551616", "-1", "1.5"] {
+        let mut f = fixture();
+        f["history"]["history"][1]["fillInfo"]["filledContractsMicro"] = json!(number);
+        assert!(matches!(result(&f), Outcome::Invalid(_)));
+    }
 }

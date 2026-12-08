@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/demo.css">
   <link rel="stylesheet" href="/trade.css"><script type="module" src="/demo.js"></script>
   <script type="module" src="/live-markets.js"></script>
+  <script type="module" src="/fill-example.js"></script>
   <script type="module" src="/ticket-dialog.js"></script>
   <script type="module" src="/wallet-ui.js"></script>
 </head>
@@ -55,8 +56,8 @@
           <div><input id="pa-query" type="search" value="Solana" maxlength="100" placeholder="Search a topic, e.g. Bitcoin"><button type="submit" class="pa-primary">Search markets</button></div>
         </form>
         <p class="pa-live-status" role="status">Search a topic or leave the field empty for trending markets.</p>
-        <details class="pa-details"><summary>How can I verify Solana settlement?</summary><p>This recorded example shows a public Jupiter order that was partially filled. Its fill transaction finalized on Solana mainnet at slot 477505083. The example is independent of your search or practice balance.</p>
-          <a href="https://explorer.solana.com/tx/J3aSPA2aojQpXJy4nagLizEP7qSKxtMihWrNMgw9yd3mAZv38WSR8ow12Niqhaf6fPws53FcPhTY8RHhfTYMXJm" target="_blank" rel="noopener noreferrer">Inspect the recorded fill in Solana Explorer</a></details>
+        <details class="pa-details"><summary>Public Jupiter example · Verify Solana settlement</summary><p>Inspect a historical Jupiter order and check its latest fill on mainnet. No wallet needed.</p>
+          <div class="fill-panel" id="public-fill"></div></details>
         <div class="pa-results" aria-busy="true"></div>
         <div class="market-placeholders" aria-hidden="true"><i></i><i></i><i></i></div>
       </div>

@@ -15,6 +15,6 @@ export const ticketMarkup = `<p class="ticket-loading" role="status">Loading ord
 <div id="account"></div><small id="balance"></small>
 <div class="order-actions"><button type="submit" id="prepare">Review order</button><p role="status" id="status">Loading market…</p></div></fieldset></form>
 <div id="review" hidden><h2 tabindex="-1">Review your order</h2><p id="summary"></p><button id="approve">Sign in wallet and submit</button> <button id="edit">Edit order</button></div>
-<div id="receipt" hidden><a id="explorer" target="_blank" rel="noopener noreferrer">View transaction</a> <button id="refresh">Check order status</button> <button id="another" hidden>Start another order</button></div>
+<div id="receipt" hidden><a id="explorer" target="_blank" rel="noopener noreferrer">View transaction</a> <button id="refresh">Check order status</button> <button id="another" hidden>Start another order</button><div class="fill-panel" id="receipt-fill"></div></div>
 <div class="wallet-stats"><button type="button" id="profile" hidden>View Jupiter profile stats</button><small id="stats"></small></div>
 <a class="back" href="/demo/#live-markets">Browse live markets</a></section>`;

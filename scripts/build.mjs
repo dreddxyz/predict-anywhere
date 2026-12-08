@@ -2,6 +2,7 @@ import { cp, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { zipSync } from "fflate";
+import { buildVerifier } from "./build-verifier.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const extension = join(root, "extension");
@@ -14,7 +15,7 @@ const vendor = {
   "solana.js": "@solana/web3.js/lib/index.iife.min.js",
   "solana-LICENSE.txt": "@solana/web3.js/LICENSE"
 };
-const allowed = new Set(["downloads/predict-anywhere-chrome.zip", ...Object.keys(vendor).map(name => "vendor/" + name)]);
+const allowed = new Set(["verify/fill_verifier.wasm","downloads/predict-anywhere-chrome.zip", ...Object.keys(vendor).map(name => "vendor/" + name)]);
 for (const item of await readdir(join(root, "public"), {recursive:true, withFileTypes:true})) {
   if (item.isFile()) allowed.add(relative(join(root,"public"),join(item.parentPath,item.name)).split(sep).join("/"));
 }
@@ -22,6 +23,7 @@ for (const item of await readdir(output, {recursive:true, withFileTypes:true})) 
   const name = relative(output,join(item.parentPath,item.name)).split(sep).join("/");
   if (item.isSymbolicLink() || (item.isFile() && !allowed.has(name))) throw new Error("Review unexpected publish output: " + name);
 }
+await buildVerifier(root, output);
 await cp(join(root, "public"), output, { recursive: true });
 const mast = await readFile(join(root,"templates/mast.html"),"utf8");
 const installDialog = await readFile(join(root,"templates/install.html"),"utf8");
