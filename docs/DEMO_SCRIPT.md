@@ -1,6 +1,6 @@
 # Reproduce the judge demo
 
-**Allow 90 seconds.** Open the hosted lab in a desktop browser. The live preview needs internet access and works with an empty browser profile. To demonstrate the extension first, load the unpacked ZIP before starting the timer. [Live market lab](https://predict-anywhere.don-rail-a217ad.workers.dev/demo/#live-markets) · [Install the extension](EXTENSION.md)
+**Allow 90 seconds.** Open [Predict Anywhere](https://predict-anywhere.don-rail-a217ad.workers.dev/#intro) in desktop Chrome, click **Get started**, then **Explore live markets**. The live preview needs internet access and works with an empty browser profile. To demonstrate the extension first, load the unpacked ZIP before starting the timer. [Install the extension](EXTENSION.md)
 
 | Time | Action | What the judge should see |
 | --- | --- | --- |
@@ -8,7 +8,7 @@
 | 20–45 s | Click **YES**, expand **Resolution rules**, enter **5**, select **USDC**, click **Preview Jupiter quote**. | The ticket names the exact event and outcome. Jupiter returns the number of contracts, maximum price, estimated trading fees, conditional payout and observation time. No wallet prompt. |
 | 45–60 s | Switch to **NO**. Click **Preview Jupiter quote** again. Close the ticket with its close control. | The old quote disappears on the side change. The new quote names NO. Closing returns you to the source contract. A changed price between requests is normal. |
 | 60–80 s | In **Simulation**, use the default Solana sample, YES and 10 practice USDC. Choose **Review demo YES → Connect demo wallet → Approve simulation**. | The receipt explicitly says **Simulation confirmed** and the practice balance changes from 100 to 90 USDC. A reload resets the sample. |
-| 80–90 s | In **Live markets**, expand **How can I verify Solana settlement?** and show the public transaction. | Explain that this is a third-party finalized Jupiter partial fill. The product’s own funded mainnet fill remains unverified. |
+| 80–90 s | In **Live markets**, expand **Public Jupiter example · Verify Solana settlement**, click **Verify fill on Solana** and show the public transaction. | Explain that this is a third-party finalized Jupiter partial fill. The product’s own funded mainnet fill remains unverified. |
 
 ## If a dependency fails
 
