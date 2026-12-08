@@ -4,9 +4,27 @@
   let searchId = 0;
   let queryKey;
   let windowId;
+  const guide = get("fill-guide");
+  const guideStep = get("guide-step");
+  const guideImage = get("guide-image");
+  function showGuideStep() {
+    if (!guide.open) return;
+    const option = guideStep.selectedOptions[0];
+    const src = "fill-guide/" + option.value + ".webp";
+    if (guideImage.getAttribute("src") === src) return;
+    guideImage.alt = option.dataset.alt;
+    guideImage.src = src;
+    if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      guideImage.animate([{opacity: .65}, {opacity: 1}], {duration: 180, easing: "ease-out"});
+    }
+  }
+  guide.addEventListener("toggle", showGuideStep);
+  guideStep.addEventListener("change", showGuideStep);
+
   async function renderWallet() {
     const {companion} = await chrome.storage.local.get("companion");
-    const origin = companionOrigin(companion || defaultOrigin);
+    const origin = companionOrigin(companion) || defaultOrigin;
+    get("guide-example").href = origin + "/demo/?verify=fill#live-markets";
     const key = "wallet:" + origin;
     const address = (await chrome.storage.session.get(key))[key];
     get("panel-wallet").textContent = address ? address.slice(0,4) + "…" + address.slice(-4) : "Connect wallet";

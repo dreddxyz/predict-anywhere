@@ -37,6 +37,9 @@ const zip=unzipSync(await readFile("dist/downloads/predict-anywhere-chrome.zip")
 for(const [file, bytes] of Object.entries(zip)) {
   assert.ok(!patterns.test(new TextDecoder().decode(bytes)),"Review possible credential in ZIP " + file);
   assert.deepEqual(Buffer.from(bytes), await readFile(join("extension",file)));
+  if (file.startsWith("fill-guide/")) {
+    assert.deepEqual(Buffer.from(bytes), await readFile(join("public/assets",file)));
+  }
 }
 const markup=(await Promise.all(["public/index.html","templates/mast.html","templates/install.html","public/demo.js"].map(f=>readFile(f,"utf8")))).join("\n");
 for(const id of fragments) assert.ok(markup.includes('id="'+id+'"'),"Missing section " + id);

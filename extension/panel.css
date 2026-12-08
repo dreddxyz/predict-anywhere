@@ -22,6 +22,27 @@ summary { color:#d5c7e9; cursor:pointer; } .settings form { margin-top:16px; }
   .radar-sector {animation:radar-turn 4.8s linear infinite}
 }
 
+.fill-guide {
+  margin-top: 20px;
+  padding: 10px 12px;
+  border: 1px solid #45334e;
+  border-radius: 12px;
+  background: linear-gradient(125deg,#201826,#141218);
+}
+.fill-guide[open] { box-shadow: 0 4px 24px #a169ca18; }
+.fill-guide summary { padding: 2px 0; }
+.fill-guide label { display: block; margin-top: 14px; }
+.fill-guide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  background: #100d15;
+  border-radius: 7px;
+}
+.fill-guide a { display: inline-block; margin: 12px 0 2px; color: #dec8ff; font-weight: 600; }
+.fill-guide a:focus-visible { outline: 2px solid #c9acff; outline-offset: 3px; }
+
 #panel-wallet {margin-left:auto;white-space:nowrap;min-height:36px;font-size:13px;border-radius:20px;padding:0 12px}
 header strong {letter-spacing:-.04em}
 @media(max-width:350px){header{padding:14px 12px;gap:6px}header strong{font-size:14px}}

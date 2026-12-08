@@ -27,6 +27,20 @@
       <p class="hint">Only these search terms go to the companion.</p>
       <button id="submit" type="submit">Find markets</button>
     </form>
+    <details class="fill-guide" id="fill-guide">
+      <summary>How fill verification works</summary>
+      <label for="guide-step">Illustrated guide</label>
+      <select id="guide-step">
+        <option value="01-cover" data-alt="Predict Anywhere verifies fills on Solana with Rust compiled to WebAssembly.">1 of 6 · Overview</option>
+        <option value="02-order-history" data-alt="The order was created, then filled, then closed. The middle transaction recorded the fill.">2 of 6 · Order history</option>
+        <option value="03-signature-lookup" data-alt="The verifier follows the fill signature from Jupiter order history to Solana RPC.">3 of 6 · Fill signature</option>
+        <option value="04-browser-verifier" data-alt="The browser checks the transaction signature, instruction account and OrderFilled event.">4 of 6 · Browser checks</option>
+        <option value="05-account-mismatch" data-alt="Verification fails when the fill instruction uses the wrong order account.">5 of 6 · Account mismatch</option>
+        <option value="06-public-receipt" data-alt="Jupiter reports 46.47 of 56.27 contracts filled. Solana reports slot 477505083.">6 of 6 · Public receipt</option>
+      </select>
+      <img id="guide-image" width="1200" height="800" alt="">
+      <a id="guide-example" href="https://predict-anywhere.don-rail-a217ad.workers.dev/demo/?verify=fill#live-markets" target="_blank" rel="noopener noreferrer">Verify the public order <span aria-hidden="true">↗</span></a>
+    </details>
     <p id="status" role="status">Highlight a headline on a webpage and choose “Find prediction markets”, or enter a topic above.</p>
     <div id="results"></div>
     <details class="settings">
