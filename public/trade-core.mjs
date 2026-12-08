@@ -20,12 +20,14 @@ function matchesTerms(o, intent) {
       v => typeof v === "string" && /^\d{1,20}$/.test(v)) &&
     BigInt(o.contractsMicro) > 0n && BigInt(o.orderCostUsd) > 0n &&
     BigInt(o.orderCostUsd) <= BigInt(intent.depositAmount) &&
+    BigInt(o.estimatedTotalFeeUsd) <= BigInt(o.orderCostUsd) &&
     BigInt(o.maxBuyPriceUsd) > 0n && BigInt(o.maxBuyPriceUsd) <= 1000000n;
 }
 export function validatePreview(build, intent) {
   const o = build?.order;
   if (!matchesTerms(o,intent) || build.transaction !== null || build.txMeta !== null ||
-      o.orderPubkey !== null || typeof o.payoutUsd !== "string" || !/^\d{1,20}$/.test(o.payoutUsd)) {
+      o.orderPubkey !== null || typeof o.payoutUsd !== "string" || !/^\d{1,20}$/.test(o.payoutUsd) ||
+      BigInt(o.payoutUsd) !== BigInt(o.contractsMicro)) {
     throw Error("Jupiter could not verify these preview terms. Request a fresh quote.");
   }
   return o;

@@ -18,7 +18,7 @@ test("price-only preview rejects signable responses and inconsistent order terms
   const build={order,transaction:null,txMeta:null};
   assert.equal(validatePreview(build,intent),order);
   assert.throws(()=>validatePreview({...build,transaction:"unexpected"},intent));
-  for (const patch of [{isYes:false},{marketId:"POLY-2"},{orderCostUsd:"5000001"},{maxBuyPriceUsd:"0"},{payoutUsd:null}])
+  for (const patch of [{isYes:false},{marketId:"POLY-2"},{orderCostUsd:"5000001"},{maxBuyPriceUsd:"0"},{payoutUsd:null},{payoutUsd:"6000001"},{estimatedTotalFeeUsd:"4900001"}])
     assert.throws(()=>validatePreview({...build,order:{...order,...patch}},intent));
 });
 

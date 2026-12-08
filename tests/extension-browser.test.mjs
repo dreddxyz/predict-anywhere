@@ -260,6 +260,7 @@ test("unpacked extension loads, matches a public X fixture once, rejects DMs and
       await clickClosedButton("Find prediction markets");
       await waitForText("Next Claude Opus release");
       await waitForText("Results for “claude”");
+      await waitForText("Related topic only");
     }
     assert.ok(await worker.evaluate(() => globalThis.probeRequests.every(u => new URL(u).searchParams.has("q"))));
     await setPost("Local transport update");
