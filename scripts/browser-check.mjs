@@ -108,8 +108,43 @@ try {
     await page.getByRole("button",{name:"Close installation instructions"}).click();
     await page.getByText("Who controls my wallet?", {exact:true}).click();
     assert.ok(await page.locator("details[open]").count());
+
+    const guide = page.locator("#fill-guide");
+    const choices = guide.getByRole("radio");
+    const panels = guide.locator("figure");
+    assert.equal(await choices.count(),6);
+    assert.equal(await panels.count(),6);
+    assert.ok(await choices.first().isChecked(),"The cover is selected on arrival");
+    const imageSources = new Set();
+    for (let i=0;i<6;i++) {
+      if (i===1) {
+        await choices.first().focus();
+        await page.keyboard.press("ArrowRight");
+        assert.ok(await choices.nth(i).evaluate(input=>document.activeElement===input),"ArrowRight moves radio focus");
+      } else if (i>1) {
+        await guide.locator("label[for]").nth(i).click();
+      }
+      assert.ok(await choices.nth(i).isChecked());
+      const panel = panels.nth(i);
+      await panel.waitFor({state:"visible"});
+      if (i>0) await panels.nth(i-1).waitFor({state:"hidden"});
+      assert.equal(await guide.locator("figure:visible").count(),1);
+      const image = panel.locator("img");
+      await image.scrollIntoViewIfNeeded();
+      imageSources.add(await image.evaluate(async img=>{
+        await img.decode();
+        return img.currentSrc;
+      }));
+      const bounds = await image.boundingBox();
+      assert.ok(bounds && bounds.width>0 && bounds.x>=-1 && bounds.x+bounds.width<=width+1,"Guide illustration fits at "+width+"px");
+    }
+    assert.equal(imageSources.size,6,"Each step shows a different illustration");
+    const verifierPath = "/demo/?verify=fill#live-markets";
+    await guide.locator('a[href="'+verifierPath+'"]').click();
+    await page.waitForURL(new URL(verifierPath,url).href);
+    await page.locator("#public-fill").getByRole("button",{name:"Verify fill on Solana"}).waitFor();
     assert.deepEqual(errors, []);
-    console.log("Verified navigation, quote approval, install ZIP, FAQ and layout at " + width + "px.");
+    console.log("Verified navigation, quote approval, install ZIP, FAQ, illustrated guide and layout at " + width + "px.");
     await page.close();
   }
 } finally {
