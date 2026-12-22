@@ -87,3 +87,42 @@ test("directional dollar outcomes require a direction and compatible currency", 
     assert.deepEqual(globalThis.PredictMarkets.rank(post,[market],Date.parse("2026-12-04")),[]);
   }
 });
+
+const now = Date.parse("2026-12-04");
+const touch = {...catalog[1], id:"touch", title:"Will Solana hit $200 by June 30, 2027?"};
+const close = {...catalog[1], id:"close", title:"Will Solana close at $200 on June 30, 2027?"};
+const closingPost = "SOL could close above $200 on June 30, 2027";
+const touchPost = "SOL could reach $200 by June 30, 2027";
+
+test("a price touch and a closing price cannot confirm each other, even with only one result", () => {
+  const {rank} = globalThis.PredictMarkets;
+  assert.deepEqual(rank(closingPost, [touch], now), []);
+  assert.deepEqual(rank(touchPost, [close], now), []);
+  assert.deepEqual(rank("SOL touched $200 but closed below $200 on June 30, 2027", [touch], now), []);
+  assert.deepEqual(rank("SOL at $200 at the daily close on June 30, 2027", [touch], now), []);
+});
+
+test("the matching price condition wins regardless of catalog order or verb form", () => {
+  const {rank, orderForPost} = globalThis.PredictMarkets;
+  const touches = {...touch, title:"Will Solana touch $200 by June 30, 2027?"};
+  const closes = {...close, title:"Will Solana close above $200 on June 30, 2027?"};
+  for (const [post, expected, other] of [
+    [touchPost, touches, close],
+    [closingPost, closes, touch],
+    ["SOL is close to hitting $200 by June 30, 2027", touch, close],
+    ["SOL closes above $200 on June 30, 2027", closes, touch]
+  ]) {
+    for (const markets of [[other, expected], [expected, other]]) {
+      const ranked = rank(post, markets, now);
+      assert.deepEqual(ranked.map(row => row.market.id), [expected.id], post);
+      assert.deepEqual(orderForPost(post, markets, ranked), [expected, other]);
+    }
+  }
+});
+
+test("the fallback keeps conflicting markets behind compatible targets without promoting unrelated topics", () => {
+  const neutral = {...catalog[1], title:"Solana price in 2027? · $200"};
+  const unrelated = {...catalog[1], id:"etf", title:"Solana ETF approval in 2027?"};
+  const {orderForPost} = globalThis.PredictMarkets;
+  assert.deepEqual(orderForPost(closingPost, [touch, unrelated, neutral], []), [neutral, touch, unrelated]);
+});

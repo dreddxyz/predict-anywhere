@@ -106,18 +106,41 @@
     const required = tokens(query);
     return required.length > 0 && required.every(word => words.has(word));
   }
+  // A wick can reach the target even when the candle closes below it.
+  const touchVerb = /\b(?:hit(?:s|ting)?|reach(?:es|ed|ing)?|touch(?:es|ed|ing)?)\b/i;
+  const closeVerb = /\bclos(?:e[sd]?|ing)\b(?!\s+to\b)/i;
+  function priceTrigger(text) {
+    const clean = cleanTopicText(text);
+    const close = closeVerb.test(clean);
+    const touch = touchVerb.test(clean);
+    if (close) return touch ? "mixed" : "close";
+    return touch || /[↑↓]/.test(clean) ? "touch" : "";
+  }
+  function conflictingTriggers(a, b) {
+    if (!a.thresholds.length || !b.thresholds.length) return false;
+    if (a.trigger === "mixed" || b.trigger === "mixed") return true;
+    return Boolean(a.trigger && b.trigger && a.trigger !== b.trigger);
+  }
   function orderForPost(post, markets, ranked = rank(post, markets)) {
     const scores = new Map(ranked.map(row => [row.market.id, row.score]));
     const context = new Set(tokens(post));
-    const score = market => tokens(market.title).filter(word => context.has(word)).length;
-    return markets.map(market => ({market, score:scores.get(market.id) ?? 0, overlap:score(market)}))
-      .sort((a,b) => b.score - a.score || b.overlap - a.overlap)
+    const a = constraints(post);
+    return markets.map(market => {
+      const overlap = tokens(market.title).filter(word => context.has(word)).length;
+      const score = scores.get(market.id) ?? 0;
+      // In topic-only results prefer a compatible target over a conflicting one.
+      const b = a.trigger && !score ? constraints(market.title) : null;
+      const sameTarget = b && b.thresholds.length && b.thresholds.every(value => a.thresholds.includes(value));
+      const compatible = sameTarget && !conflictingTriggers(a, b) && (!b.direction || b.direction === a.direction);
+      return {market, score, compatible:compatible ? 1 : 0, overlap};
+    })
+      .sort((a,b) => b.score - a.score || b.compatible - a.compatible || b.overlap - a.overlap)
       .map(row => row.market);
   }
   function constraints(input) {
     input = normalizeRateLanguage(input);
     const t = tokens(input);
-    return {
+    const result = {
       bps: [...input.matchAll(/\b(\d+)(\+?)\s*(?:bps?\b|basis points?\b)/gi)].map(m => m[1] + m[2]),
       month: t.filter(n => months.includes(n) && (n !== "may" || /\b(?:in|by|on|before|during|of|through|until)\s+may\b|\bmay\s+(?:\d|first|last)/i.test(input))),
       years: t.filter(n => /^(?:19|20)\d\d$/.test(n)),
@@ -128,6 +151,7 @@
       }),
       direction: /↑|\b(above|exceed|surpass|over|at least)\b/i.test(input) ? "up" : /↓|\b(below|under|less than)\b/i.test(input) ? "down" : ""
     };
+    return {...result, trigger:result.thresholds.length ? priceTrigger(input) : ""};
   }
   function rank(post, catalog, now = Date.now()) {
     if (!Array.isArray(catalog) || typeof post !== "string" || /\b(?:denies|denied|never|not|instead of|didn't|won't)\b/i.test(post)) return [];
@@ -154,8 +178,8 @@
       if (b.direction && a.direction !== b.direction) continue;
       if (b.thresholds.length && [...post.matchAll(/[€£$]/g)].some(([currency]) =>
         currency !== "$" ? !market.title.includes(currency) : /[€£]/.test(market.title))) continue;
-      if (/[↑↓]/.test(market.title) && /\bclos(?:e|es|ed|ing)\b/i.test(post)) continue;
-      const marketTerms = tokens(market.title);
+      if (conflictingTriggers(a, b)) continue;
+      const marketTerms = tokens(market.title).filter(t => !b.trigger || !a.trigger || !(touchVerb.test(t) || closeVerb.test(t)));
       // Inline cards require the named subjects of the outcome.
       // The side panel remains available for abbreviated or ambiguous stories.
       const subjects = marketTerms.filter(t => !generic.has(t) && !months.includes(t) && !/^\d/.test(t));

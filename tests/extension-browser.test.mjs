@@ -40,6 +40,10 @@ test("unpacked extension loads, matches a public X fixture once, rejects DMs and
         if (["unlisted","backpay","airdrop"].includes(url.searchParams.get("q"))) return Response.json({provider:"Jupiter Predict", markets:[]});
         if (url.searchParams.get("q") === "claude") return Response.json({provider:"Jupiter Predict", markets:[{...fixture,title:"Next Claude Opus release"}]});
         if (url.searchParams.get("q") === "offline") return new Response(null, {status: 503});
+        if (url.searchParams.get("q") === "bitcoin") return Response.json({provider:"Jupiter Predict", markets:[
+          {...fixture, id:"POLY-901", title:"Will Bitcoin hit $100k by June 30?"},
+          {...fixture, id:"POLY-902", title:"Will Bitcoin close at $100k on June 30?"}
+        ]});
         if (url.searchParams.get("q") === "solana") return Response.json({provider:"Jupiter Predict", markets:[{...fixture,id:"POLY-777",title:"Will Ethereum achieve ETF approval?"},{...fixture,id:"POLY-888",title:"Solana all time high?"},fixture]});
         const markets = url.searchParams.has("q")
           ? Array.from({length:10},(_,i)=>({...fixture,id:"POLY-"+(12340+i),title:(url.searchParams.get("q")==="local transport" ? "Local transport funding?" : fixture.title)+" · "+i}))
@@ -244,6 +248,13 @@ test("unpacked extension loads, matches a public X fixture once, rejects DMs and
       await previous.dispose();
       await hosts.first().waitFor({state:"attached"});
     }
+    await setPost("BTC could close at $100k on June 30");
+    await clickClosedButton("Find prediction markets");
+    await waitForText("Will Bitcoin close at $100k on June 30?");
+    await waitForText("Post terms overlap");
+    await clickClosedButton("More markets");
+    await waitForText("Will Bitcoin hit $100k by June 30?");
+    await waitForText("Related topic only");
     await setPost("offline");
     await waitForText("Find prediction markets");
     await clickClosedButton("Find prediction markets");
